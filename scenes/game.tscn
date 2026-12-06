@@ -1,0 +1,360 @@
+[gd_scene format=3 uid="uid://elst0xn32iil"]
+
+[ext_resource type="Script" uid="uid://cxbryeujv7pu4" path="res://scripts/cameras.gd" id="1_p57ef"]
+[ext_resource type="Script" uid="uid://buijmkygfkrjt" path="res://scripts/generator_room.gd" id="2_gee14"]
+[ext_resource type="Texture2D" uid="uid://bx33lh3fvykke" path="res://images/cams/pixil-frame-4.png" id="2_trtic"]
+[ext_resource type="Script" uid="uid://boa5scnw8xkf7" path="res://scripts/game_camera.gd" id="2_u5sy4"]
+[ext_resource type="Script" uid="uid://c34r5vl0wefm7" path="res://scenes/lever.gd" id="3_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_gee14"]
+[ext_resource type="Texture2D" uid="uid://bnfrem6m8y5ue" path="res://images/cams/pixil-frame-5.png" id="3_ir15t"]
+[ext_resource type="Texture2D" uid="uid://b3j0fsxe055hw" path="res://images/officeStuff/pixil-frame-0 (9).png" id="4_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://n1op2ljececp" path="res://images/cams/pixil-frame-6.png" id="4_ca42v"]
+[ext_resource type="Texture2D" uid="uid://b8623712jycvm" path="res://images/gen room/pixil-frame-0 (8).png" id="4_vtaks"]
+[ext_resource type="Texture2D" uid="uid://5208kklfliaj" path="res://images/cams/pixil-frame-7.png" id="5_rysoc"]
+[ext_resource type="Script" uid="uid://bap4lxtbyhj5q" path="res://scripts/point_light_2d.gd" id="5_vtaks"]
+[ext_resource type="Script" uid="uid://c1sxrhjesougm" path="res://scripts/static_body_2d.gd" id="6_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://eystp0kj61fu" path="res://images/officeStuff/pixil-frame-0 (10).png" id="7_vtaks"]
+[ext_resource type="Script" uid="uid://b2t2ops1ovutl" path="res://scenes/cam_enemy_move.gd" id="15_ir15t"]
+[ext_resource type="Script" uid="uid://p46a0asajadu" path="res://scenes/cam_enemy_find.gd" id="16_ca42v"]
+[ext_resource type="Script" uid="uid://dx2ibis8csgud" path="res://scenes/energ.gd" id="17_rysoc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
+bg_color = Color(0, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7uavd"]
+radius = 57.246677
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evm86"]
+size = Vector2(222, 645)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4rsp"]
+size = Vector2(184, 655)
+
+[sub_resource type="Gradient" id="Gradient_fc0e3"]
+offsets = PackedFloat32Array(0.24, 0.564, 0.632)
+colors = PackedColorArray(1, 1, 1, 1, 0.06918234, 0.06918234, 0.06918234, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u4rsp"]
+gradient = SubResource("Gradient_fc0e3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_evm86"]
+radius = 46.043457
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
+size = Vector2(95, 87)
+
+[node name="game" type="Node2D" unique_id=1654087356]
+
+[node name="cameras" type="Node" parent="." unique_id=366179356]
+script = ExtResource("1_p57ef")
+
+[node name="generator room" type="Node" parent="." unique_id=1843468714]
+script = ExtResource("2_gee14")
+
+[node name="to gen" type="Button" parent="generator room" unique_id=1879816331]
+z_index = 1
+offset_left = 942.0
+offset_top = 305.0
+offset_right = 1149.0
+offset_bottom = 604.0
+rotation = 0.065707855
+scale = Vector2(0.93138045, 0.9975609)
+mouse_filter = 1
+text = "cam
+"
+
+[node name="to office" type="Button" parent="generator room" unique_id=747745061]
+z_index = 1
+offset_left = 65.00002
+offset_top = 935.0
+offset_right = 272.0
+offset_bottom = 1234.0
+rotation = 0.065707855
+scale = Vector2(0.93138045, 0.9975609)
+mouse_filter = 1
+text = "cam
+"
+
+[node name="lever" type="Node2D" parent="generator room" unique_id=798744193]
+z_index = 1
+position = Vector2(732, 964)
+rotation = -1.0471976
+script = ExtResource("3_0tnpc")
+
+[node name="ProgressBar" type="ProgressBar" parent="generator room/lever" unique_id=1189378743]
+offset_left = -83.25473
+offset_top = -49.33435
+offset_right = -29.951874
+offset_bottom = 74.63576
+rotation = -0.5235988
+theme_override_constants/outline_size = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_rysoc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ssvqc")
+step = 1.0
+value = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="generator room/lever" unique_id=952373562]
+z_index = 1
+rotation = 1.7051867
+scale = Vector2(4.1899996, 4.41)
+texture = ExtResource("4_vtaks")
+
+[node name="Area2D" type="Area2D" parent="generator room/lever" unique_id=2142496009]
+z_index = 1
+position = Vector2(7.450581e-09, 0)
+rotation = -0.036315575
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="generator room/lever/Area2D" unique_id=245917272]
+z_index = 1
+position = Vector2(158.74582, -56.931152)
+shape = SubResource("CircleShape2D_7uavd")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1672852112]
+modulate = Color(0.49411765, 0.47843137, 0.42352942, 1)
+z_index = 100
+color = Color(0.4403356, 0.44033575, 0.44033545, 1)
+
+[node name="ui" type="CanvasLayer" parent="CanvasModulate" unique_id=1591306925]
+
+[node name="Camera2D" type="Camera2D" parent="CanvasModulate/ui" unique_id=1921388567]
+position = Vector2(582, 325)
+scale = Vector2(1.0657613, 1.7353452)
+limit_enabled = false
+limit_left = -10000003
+limit_right = 1452
+script = ExtResource("2_u5sy4")
+
+[node name="camera" type="Sprite2D" parent="CanvasModulate/ui" unique_id=472365692]
+modulate = Color(0.7584184, 0.96789986, 3.080368e-06, 1)
+position = Vector2(582, 329.99997)
+scale = Vector2(9.0078125, 5.734375)
+texture = ExtResource("3_gee14")
+
+[node name="moveing_enemy_sprite" type="Node2D" parent="CanvasModulate/ui/camera" unique_id=1478143539]
+
+[node name="sprite_cam_1" type="Sprite2D" parent="CanvasModulate/ui/camera/moveing_enemy_sprite" unique_id=918400629]
+position = Vector2(-29.085869, -26.85558)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="sprite_cam_2" type="Sprite2D" parent="CanvasModulate/ui/camera/moveing_enemy_sprite" unique_id=1514717811]
+position = Vector2(46.737206, -42.550396)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="sprite_cam_3" type="Sprite2D" parent="CanvasModulate/ui/camera/moveing_enemy_sprite" unique_id=222001491]
+position = Vector2(-38.18907, 25.809273)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="sprite_cam_4" type="Sprite2D" parent="CanvasModulate/ui/camera/moveing_enemy_sprite" unique_id=1360493886]
+position = Vector2(37.411972, 19.705734)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="hide_sprite_enemy" type="Node2D" parent="CanvasModulate/ui/camera" unique_id=1518117116]
+
+[node name="sprite_cam_1" type="Sprite2D" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=1840135047]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(11.10144, -38.53952)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="sprite_cam_2" type="Sprite2D" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=52683406]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(-42.62966, -31.040867)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="sprite_cam_3" type="Sprite2D" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=1730082294]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(-10.879444, 16.043606)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="sprite_cam_4" type="Sprite2D" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=670005568]
+modulate = Color(0, 0, 1, 1)
+position = Vector2(42.185608, -14.299721)
+scale = Vector2(0.111014746, 0.1743869)
+texture = ExtResource("3_gee14")
+
+[node name="finded" type="Button" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=492432188]
+modulate = Color(1, 1, 1, 0)
+offset_top = -2.44141
+offset_right = 16.208153
+offset_bottom = 23.36784
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=714714413]
+visible = false
+z_index = 100
+position = Vector2(-4.329567, 18.136246)
+scale = Vector2(0.320902, 0.43732968)
+texture = ExtResource("2_trtic")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1556492657]
+visible = false
+z_index = 100
+position = Vector2(-2.4423218, 9.591286)
+scale = Vector2(0.111014746, 0.17438692)
+texture = ExtResource("3_ir15t")
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1979925292]
+visible = false
+z_index = 100
+position = Vector2(13.432785, 18.136246)
+scale = Vector2(0.320902, 0.43732968)
+texture = ExtResource("4_ca42v")
+
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1465077997]
+visible = false
+z_index = 100
+position = Vector2(13.432785, 18.136246)
+scale = Vector2(0.320902, 0.43732968)
+texture = ExtResource("5_rysoc")
+
+[node name="cam_button1" type="Button" parent="CanvasModulate/ui/camera" unique_id=966800659]
+anchors_preset = -1
+anchor_right = 0.038107097
+anchor_bottom = 0.038107097
+offset_left = -27.531654
+offset_top = -40.457764
+offset_right = -19.531654
+offset_bottom = -32.457764
+metadata/_edit_use_anchors_ = true
+
+[node name="cam_button2" type="Button" parent="CanvasModulate/ui/camera" unique_id=1521366410]
+anchors_preset = -1
+anchor_right = 0.038107097
+anchor_bottom = 0.038107097
+offset_left = 15.986122
+offset_top = -15.346048
+offset_right = 23.986122
+offset_bottom = -7.3460484
+metadata/_edit_use_anchors_ = true
+
+[node name="cam_button3" type="Button" parent="CanvasModulate/ui/camera" unique_id=1964286587]
+anchors_preset = -1
+anchor_right = 0.038107097
+anchor_bottom = 0.038107097
+offset_left = -28.197742
+offset_top = -1.395092
+offset_right = -20.197742
+offset_bottom = 6.604908
+metadata/_edit_use_anchors_ = true
+
+[node name="cam_button4" type="Button" parent="CanvasModulate/ui/camera" unique_id=1441755970]
+anchors_preset = -1
+anchor_right = 0.038107097
+anchor_bottom = 0.038107097
+offset_left = 13.099743
+offset_top = 21.623978
+offset_right = 21.099743
+offset_bottom = 29.623978
+metadata/_edit_use_anchors_ = true
+
+[node name="cam_button" type="Button" parent="CanvasModulate/ui" unique_id=855912266]
+z_index = 1
+offset_left = 460.0
+offset_top = 610.0
+offset_right = 668.0
+offset_bottom = 641.0
+text = "cam
+"
+
+[node name="scroll_L" type="Area2D" parent="CanvasModulate/ui" unique_id=1009538440]
+
+[node name="scroll_L" type="CollisionShape2D" parent="CanvasModulate/ui/scroll_L" unique_id=322439427]
+position = Vector2(114, 322.5)
+shape = SubResource("RectangleShape2D_evm86")
+
+[node name="scroll_R" type="Area2D" parent="CanvasModulate/ui" unique_id=686383136]
+
+[node name="scroll_R" type="CollisionShape2D" parent="CanvasModulate/ui/scroll_R" unique_id=680830225]
+position = Vector2(1062, 320)
+shape = SubResource("RectangleShape2D_u4rsp")
+
+[node name="office" type="Sprite2D" parent="." unique_id=1443081326]
+position = Vector2(592, 299.00003)
+scale = Vector2(10.430259, 7.0377316)
+texture = ExtResource("7_vtaks")
+
+[node name="gen room" type="Sprite2D" parent="." unique_id=1300198276]
+position = Vector2(581, 1027.9999)
+rotation = 3.1415927
+scale = Vector2(11.34, 6.655001)
+texture = ExtResource("4_0tnpc")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=595169284]
+visible = false
+z_index = 10
+position = Vector2(576, 436)
+color = Color(1, 1, 0.81960785, 1)
+texture = SubResource("GradientTexture2D_u4rsp")
+texture_scale = 2.0
+script = ExtResource("5_vtaks")
+
+[node name="Area2D" type="Area2D" parent="PointLight2D" unique_id=1437139770]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PointLight2D/Area2D" unique_id=522243274]
+shape = SubResource("CircleShape2D_evm86")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0.41960785)
+
+[node name="trap_door_enemy" type="StaticBody2D" parent="." unique_id=313528248]
+script = ExtResource("6_kvpfn")
+
+[node name="Sprite2D" type="Sprite2D" parent="trap_door_enemy" unique_id=872848503]
+visible = false
+position = Vector2(344, 577)
+scale = Vector2(0.5859375, 0.5859375)
+texture = ExtResource("3_gee14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="trap_door_enemy" unique_id=2079258097]
+position = Vector2(340, 578)
+shape = SubResource("RectangleShape2D_eow3j")
+disabled = true
+
+[node name="Timer" type="Timer" parent="trap_door_enemy" unique_id=87007535]
+wait_time = 10.0
+one_shot = true
+
+[node name="deathtimer" type="Timer" parent="trap_door_enemy" unique_id=1760478029]
+one_shot = true
+
+[node name="cam_enemy_move" type="Node2D" parent="." unique_id=1948318842]
+script = ExtResource("15_ir15t")
+
+[node name="move_timer" type="Timer" parent="cam_enemy_move" unique_id=1892713737]
+wait_time = 7.0
+one_shot = true
+
+[node name="cam_enemy_find" type="Node2D" parent="." unique_id=1485564684]
+script = ExtResource("16_ca42v")
+
+[node name="move_timer" type="Timer" parent="cam_enemy_find" unique_id=921591163]
+wait_time = 5.0
+one_shot = true
+
+[node name="hide2seek" type="Timer" parent="cam_enemy_find" unique_id=1062578332]
+wait_time = 5.0
+one_shot = true
+
+[node name="energ" type="Node2D" parent="." unique_id=323518147]
+script = ExtResource("17_rysoc")
+
+[node name="eng_sap" type="Timer" parent="energ" unique_id=1307400704]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="input_event" from="generator room/lever/Area2D" to="generator room/lever" method="_on_area_2d_input_event"]
+[connection signal="pressed" from="CanvasModulate/ui/camera/cam_button1" to="cameras" method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasModulate/ui/camera/cam_button2" to="cameras" method="_on_cam_button_2_pressed"]
+[connection signal="pressed" from="CanvasModulate/ui/camera/cam_button3" to="cameras" method="_on_cam_button_3_pressed"]
+[connection signal="pressed" from="CanvasModulate/ui/camera/cam_button4" to="cameras" method="_on_cam_button_4_pressed"]
+[connection signal="body_entered" from="PointLight2D/Area2D" to="trap_door_enemy" method="_on_area_2d_body_entered"]
