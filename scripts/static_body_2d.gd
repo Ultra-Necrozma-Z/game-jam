@@ -27,7 +27,7 @@ func move_check():
 			var sans_check = randi_range(1, 2)
 			if sans_check == 1:
 				sans = true
-				deathtimer.start(3)
+				deathtimer.start()
 			elif sans_check == 2: 
 				sans = false
 				is_happy = false
