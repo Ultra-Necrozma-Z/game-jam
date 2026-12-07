@@ -68,9 +68,9 @@ func find_me():
 	if killed:
 		pass
 	else:
-		print("oh ima ima imaima")
 		var move_chance = randi_range(1, 3)
 		if move_chance == 1:
+			print("oh ima ima imaima")
 			current_cam = randi_range(1, 4)
 			hide2seek.start()
 			happy = false
@@ -82,4 +82,4 @@ func find_me():
 
 func ded():
 	killed = true
-	print("finded gotchuuuuu")
+	print("finded found uuuuuuu")

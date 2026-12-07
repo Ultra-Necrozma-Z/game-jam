@@ -26,6 +26,8 @@ func open_camera():
 		cams = false
 
 func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("cams"):
+		open_camera()
 	if cams:
 		cam_button_1.visible = true
 		cam_button_2.visible = true

@@ -46,9 +46,9 @@ func _process(_delta: float) -> void:
 			sprite_cam_4.visible = true
 
 func move_it():
-	print("chungus")
 	var move_chance = randi_range(1, 2)
 	if move_chance == 1:
+		print("chungus")
 		if current_cam_num < 5:
 			current_cam_num += 1
 			move_timer.start()

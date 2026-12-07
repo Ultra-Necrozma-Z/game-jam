@@ -2,7 +2,7 @@ extends Camera2D
 @onready var scroll_l: Area2D = $"../scroll_L"
 @onready var scroll_r: Area2D = $"../scroll_R"
 @onready var camera: Sprite2D = $"../camera"
-@onready var lever: Node2D = $"../../../generator room/lever"
+@onready var lever: Node2D = $"../../../stage_areas/lever"
 
 var pos:int = 0
 

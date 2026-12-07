@@ -1,9 +1,10 @@
 extends Node2D
 
-@onready var progress_bar: ProgressBar = $"../generator room/lever/ProgressBar"
-@onready var lever: Node2D = $"../generator room/lever"
+@onready var energy_bar: ProgressBar = $"../stage_areas/lever/energy_bar"
+@onready var lever: Node2D = $"../stage_areas/lever"
 @onready var canvas_modulate: CanvasModulate = $"../CanvasModulate"
 @onready var eng_sap: Timer = $eng_sap
+
 var energy:int = 100
 var powerout:bool = false
 # Called when the node enters the scene tree for the first time.
@@ -20,14 +21,14 @@ func _process(_delta: float) -> void:
 		if lever.power:
 			lever.power = false
 			energy += 5
-			progress_bar.value += 5
+			energy_bar.value += 5
 		if energy > 100:
 			energy = 100
 
 func sappin():
 	if energy > 0:
 		energy -= 10
-		progress_bar.value -= 10
+		energy_bar.value -= 10
 		eng_sap.start()
 func no_power():
 	print("h")

@@ -1,12 +1,20 @@
 extends Node
+
 @onready var masked: Sprite2D = $"../CanvasModulate/ui/masked"
-var mask_on:bool = false
-var burnout:bool = false
 @onready var toxin_bar: ProgressBar = $"../CanvasModulate/ui/toxin_bar"
 @onready var toxic_anim: AnimationPlayer = $"../CanvasModulate/ui/toxin_bar/toxic_anim"
+@onready var mask_button: Button = $"../CanvasModulate/ui/mask_button"
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+var mask_on:bool = false
+var burnout:bool = false
+
+func _ready() -> void:
+	mask_button.pressed.connect(put_on_mask)
+
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("mask"):
+		put_on_mask()
+		
 	if mask_on:
 		toxin_bar.value -= .4
 	elif !mask_on and toxin_bar.value <= 100 and !burnout:
@@ -30,7 +38,7 @@ func _process(_delta: float) -> void:
 	elif !burnout:
 		toxic_anim.play("RESET")
 
-func _on_mask_button_pressed() -> void:
+func put_on_mask():
 	if !mask_on and !burnout:
 		mask_on = true
 	elif mask_on:

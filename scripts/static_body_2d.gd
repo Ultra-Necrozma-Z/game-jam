@@ -1,7 +1,7 @@
 extends StaticBody2D
 @onready var timer: Timer = $Timer
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-@onready var area_2d: Area2D = $"../PointLight2D/Area2D"
+@onready var area_2d: Area2D = $"../flashbang/Area2D"
 @onready var deathtimer: Timer = $deathtimer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
@@ -23,6 +23,7 @@ func move_check():
 	if !killed:
 		var check_if_comes = randi_range(1, 3)
 		if check_if_comes == 1:
+			print("the GOAT is here")
 			sprite_2d.visible = true
 			var sans_check = randi_range(1, 2)
 			if sans_check == 1:

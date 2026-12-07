@@ -3,13 +3,13 @@ extends Node2D
 @onready var grace: Timer = $grace
 @onready var deathtimer: Timer = $deathtimer
 @onready var mask_logic: Node = $"../mask_logic"
-var killed:bool = false
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var generator_room: Node = $"../generator room"
+@onready var stage_areas: Node = $"../stage_areas"
+
+var killed:bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print(generator_room.room)
 	timer.start()
 	timer.timeout.connect(attack)
 
@@ -17,18 +17,18 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if !killed:
-		if !deathtimer.is_stopped() and !mask_logic.mask_on and generator_room.room == 2:
+		if !deathtimer.is_stopped() and !mask_logic.mask_on and stage_areas.room == 2:
 			winner()
 
 func attack():
 	var attack_chance = randi_range(1,3)
 	if attack_chance == 1:
 		sprite_2d.visible = true
+		print("pizza pasta")
 		grace.start()
 		await grace.timeout
 		deathtimer.start()
 		await deathtimer.timeout
-		print("pizza pasta")
 		if !killed:
 			sprite_2d.visible = false
 			timer.start()
