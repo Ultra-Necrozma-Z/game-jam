@@ -1,0 +1,12 @@
+extends Node
+
+var is_dead:bool = false
+var jumpscared:bool = false
+var death:bool = false
+var current_hour:int = 0
+var parry_amount:int = 0
+
+func hitstop_short():
+	Engine.time_scale = 0
+	await get_tree().create_timer(.15, true, false, true).timeout
+	Engine.time_scale = 1

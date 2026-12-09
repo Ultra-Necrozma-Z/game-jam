@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3j0fsxe055hw"
-path="res://.godot/imported/pixil-frame-0 (9).png-7b81b5bc7ca18d89a29ad308e5c7c624.ctex"
+uid="uid://0u5crkiadnq4"
+path="res://.godot/imported/office room.png-b01752830efcd9dda64affc22518b3f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/officeStuff/pixil-frame-0 (9).png"
-dest_files=["res://.godot/imported/pixil-frame-0 (9).png-7b81b5bc7ca18d89a29ad308e5c7c624.ctex"]
+source_file="res://images/officeStuff/office room.png"
+dest_files=["res://.godot/imported/office room.png-b01752830efcd9dda64affc22518b3f6.ctex"]
 
 [params]
 

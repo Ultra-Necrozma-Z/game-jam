@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://elst0xn32iil"]
 
+[ext_resource type="Script" uid="uid://vx6rgdme47qs" path="res://scenes/time_system.gd" id="1_e1j6l"]
 [ext_resource type="Script" uid="uid://cxbryeujv7pu4" path="res://scripts/cameras.gd" id="1_p57ef"]
+[ext_resource type="Script" uid="uid://0biv0h5cvmqs" path="res://scenes/parry.gd" id="1_pl11u"]
 [ext_resource type="Script" uid="uid://buijmkygfkrjt" path="res://scripts/generator_room.gd" id="2_gee14"]
 [ext_resource type="Script" uid="uid://ds6qr3kkmmaw3" path="res://scripts/mask_logic.gd" id="2_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://bx33lh3fvykke" path="res://images/cams/pixil-frame-4.png" id="2_trtic"]
@@ -9,16 +11,18 @@
 [ext_resource type="Script" uid="uid://lvpcd2cjdhir" path="res://scenes/la_curtains.gd" id="3_5newe"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_gee14"]
 [ext_resource type="Texture2D" uid="uid://bnfrem6m8y5ue" path="res://images/cams/pixil-frame-5.png" id="3_ir15t"]
-[ext_resource type="Texture2D" uid="uid://b3j0fsxe055hw" path="res://images/officeStuff/pixil-frame-0 (9).png" id="4_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://n1op2ljececp" path="res://images/cams/pixil-frame-6.png" id="4_ca42v"]
-[ext_resource type="Texture2D" uid="uid://b8623712jycvm" path="res://images/gen room/pixil-frame-0 (8).png" id="4_vtaks"]
 [ext_resource type="Texture2D" uid="uid://5208kklfliaj" path="res://images/cams/pixil-frame-7.png" id="5_rysoc"]
 [ext_resource type="Script" uid="uid://bap4lxtbyhj5q" path="res://scripts/point_light_2d.gd" id="5_vtaks"]
-[ext_resource type="Script" uid="uid://c1sxrhjesougm" path="res://scripts/static_body_2d.gd" id="6_kvpfn"]
-[ext_resource type="Texture2D" uid="uid://eystp0kj61fu" path="res://images/officeStuff/pixil-frame-0 (10).png" id="7_vtaks"]
+[ext_resource type="Script" uid="uid://c1sxrhjesougm" path="res://scripts/trap_door.gd" id="6_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bk7m0r1l0troi" path="res://images/gen room/gen lever.png" id="9_pl11u"]
+[ext_resource type="Script" uid="uid://stwvl62x7txf" path="res://scenes/color_rect.gd" id="13_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://0u5crkiadnq4" path="res://images/officeStuff/office room.png" id="15_bt5mj"]
 [ext_resource type="Script" uid="uid://b2t2ops1ovutl" path="res://scripts/cam_enemy_move.gd" id="15_ir15t"]
 [ext_resource type="Script" uid="uid://dau770sufxre7" path="res://scripts/vent_monster.gd" id="16_1kice"]
+[ext_resource type="Texture2D" uid="uid://p6ldd8ekusja" path="res://images/vent/vent room.png" id="16_bhx41"]
 [ext_resource type="Script" uid="uid://p46a0asajadu" path="res://scripts/cam_enemy_find.gd" id="16_ca42v"]
+[ext_resource type="Texture2D" uid="uid://bl0atas1tql7u" path="res://images/gen room/gen room.png" id="17_bhx41"]
 [ext_resource type="Script" uid="uid://dx2ibis8csgud" path="res://scripts/energ.gd" id="17_rysoc"]
 [ext_resource type="Script" uid="uid://linha6po25eu" path="res://scripts/tv_enemy.gd" id="19_264po"]
 [ext_resource type="Script" uid="uid://mg1jn37rc7mr" path="res://scenes/curtain_caller.gd" id="22_37s47"]
@@ -30,7 +34,7 @@ bg_color = Color(0, 0, 0, 1)
 bg_color = Color(0, 1, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7uavd"]
-radius = 57.246677
+radius = 26.870033
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kice"]
 bg_color = Color(0, 0, 0, 1)
@@ -95,10 +99,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_evm86"]
-size = Vector2(310, 645)
+size = Vector2(226, 649)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u4rsp"]
-size = Vector2(274, 655)
+size = Vector2(214, 655)
 
 [sub_resource type="Gradient" id="Gradient_fc0e3"]
 offsets = PackedFloat32Array(0.24, 0.6506024, 0.686747)
@@ -116,6 +120,70 @@ radius = 56.18284
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
 size = Vector2(95, 87)
+
+[sub_resource type="Animation" id="Animation_pl11u"]
+resource_name = "DICK IN ME RN"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/trapdoor_jscr:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(9.594, 0), Vector2(9.59375, 5.71875)]
+}
+
+[sub_resource type="Animation" id="Animation_bhx41"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/trapdoor_jscr:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(9.59375, 5.71875)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasModulate/ui/jumpscares/findguy_jscr:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(9.59375, 5.71875)]
+}
+
+[sub_resource type="Animation" id="Animation_qnb83"]
+resource_name = "pussy"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/findguy_jscr:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(9.594, 0), Vector2(9.594, 5.719)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qnb83"]
+_data = {
+&"DICK IN ME RN": SubResource("Animation_pl11u"),
+&"RESET": SubResource("Animation_bhx41"),
+&"pussy": SubResource("Animation_qnb83")
+}
 
 [sub_resource type="Animation" id="Animation_1kice"]
 length = 0.001
@@ -205,6 +273,23 @@ _data = {
 
 [node name="la juego" type="Node2D" unique_id=1654087356]
 
+[node name="PARRY" type="Node" parent="." unique_id=1752981050]
+script = ExtResource("1_pl11u")
+
+[node name="parryCd" type="Timer" parent="PARRY" unique_id=1684185962]
+wait_time = 2.0
+one_shot = true
+
+[node name="parryin" type="Timer" parent="PARRY" unique_id=240098201]
+wait_time = 0.05
+one_shot = true
+
+[node name="TIME SYSTEM" type="Node" parent="." unique_id=1843030163]
+script = ExtResource("1_e1j6l")
+
+[node name="entiergametime" type="Timer" parent="TIME SYSTEM" unique_id=838717971]
+wait_time = 360.0
+
 [node name="cameras" type="Node" parent="." unique_id=366179356]
 script = ExtResource("1_p57ef")
 
@@ -215,6 +300,7 @@ script = ExtResource("2_ssvqc")
 script = ExtResource("3_5newe")
 
 [node name="curtainbut" type="Button" parent="la curtains" unique_id=1135944396]
+visible = false
 modulate = Color(1, 1, 1, 0)
 offset_left = 488.0
 offset_top = 128.0
@@ -222,6 +308,7 @@ offset_right = 683.0
 offset_bottom = 513.0
 
 [node name="curt_sprite" type="Sprite2D" parent="la curtains" unique_id=240564168]
+visible = false
 modulate = Color(0, 0, 0, 1)
 position = Vector2(580.5, 301)
 scale = Vector2(1.4453125, 3.2500002)
@@ -232,32 +319,31 @@ script = ExtResource("2_gee14")
 
 [node name="to gen" type="Button" parent="stage_areas" unique_id=1879816331]
 z_index = 1
-offset_left = 942.0
-offset_top = 305.0
-offset_right = 1149.0
-offset_bottom = 604.0
-rotation = 0.065707855
-scale = Vector2(0.93138045, 0.9975609)
+offset_left = 724.0
+offset_top = 292.0
+offset_right = 1104.0
+offset_bottom = 1282.6543
+scale = Vector2(0.1, 0.107)
 mouse_filter = 1
 text = "Generator Room"
 
 [node name="to office" type="Button" parent="stage_areas" unique_id=747745061]
 z_index = 1
-offset_left = 65.00002
-offset_top = 935.0
-offset_right = 272.0
-offset_bottom = 1234.0
-rotation = 0.065707855
+offset_left = -31.475397
+offset_top = 3146.5813
+offset_right = 175.52457
+offset_bottom = 3433.872
+rotation = -0.1308997
 scale = Vector2(0.93138045, 0.9975609)
 mouse_filter = 1
 text = "Office"
 
 [node name="to office2" type="Button" parent="stage_areas" unique_id=953607834]
 z_index = 1
-offset_left = 255.8182
-offset_top = 1492.5946
-offset_right = 382.93088
-offset_bottom = 2034.8918
+offset_left = 297.99997
+offset_top = 1827.0
+offset_right = 425.11264
+offset_bottom = 2369.2974
 rotation = -1.5707964
 scale = Vector2(0.93138045, 0.9975609)
 mouse_filter = 1
@@ -277,31 +363,34 @@ text = "Vent
 
 [node name="lever" type="Node2D" parent="stage_areas" unique_id=798744193]
 z_index = 1
-position = Vector2(732, 964)
+position = Vector2(790.00006, 971.00006)
 rotation = -1.0471976
 script = ExtResource("3_0tnpc")
 
 [node name="energy_bar" type="ProgressBar" parent="stage_areas/lever" unique_id=1189378743]
-offset_left = -83.25473
-offset_top = -49.33435
-offset_right = -29.951874
-offset_bottom = 74.63576
+offset_left = -2032.4514
+offset_top = 1309.6909
+offset_right = -1979.1487
+offset_bottom = 1433.661
 rotation = -0.5235988
 theme_override_constants/outline_size = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_rysoc")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ssvqc")
 step = 1.0
 value = 100.0
+metadata/_edit_use_anchors_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="stage_areas/lever" unique_id=952373562]
+[node name="lever_sprite" type="Sprite2D" parent="stage_areas/lever" unique_id=952373562]
 z_index = 1
-rotation = 1.7051867
-scale = Vector2(4.1899996, 4.41)
-texture = ExtResource("4_vtaks")
+position = Vector2(-1934.5798, 1283.2083)
+rotation = 1.0471976
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("9_pl11u")
+offset = Vector2(-60.5, -9)
 
 [node name="Area2D" type="Area2D" parent="stage_areas/lever" unique_id=2142496009]
 z_index = 1
-position = Vector2(7.450581e-09, 0)
+position = Vector2(-1937.081, 1278.8774)
 rotation = -0.036315575
 
 [node name="Button" type="Button" parent="stage_areas/lever/Area2D" unique_id=236958734]
@@ -320,10 +409,11 @@ theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="stage_areas/lever/Area2D" unique_id=245917272]
 z_index = 1
-position = Vector2(158.74582, -56.931152)
+position = Vector2(74.3819, -32.624912)
 shape = SubResource("CircleShape2D_7uavd")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1672852112]
@@ -335,18 +425,21 @@ color = Color(0.4403356, 0.44033575, 0.44033545, 1)
 
 [node name="Camera2D" type="Camera2D" parent="CanvasModulate/ui" unique_id=1921388567]
 position = Vector2(582, 325)
-scale = Vector2(1.0657613, 1.7353452)
 limit_enabled = false
 limit_left = -10000003
 limit_right = 1452
 script = ExtResource("2_u5sy4")
 
 [node name="masked" type="Sprite2D" parent="CanvasModulate/ui" unique_id=385510874]
-visible = false
 modulate = Color(0, 0, 0, 1)
-position = Vector2(569.5, 325.5)
-scale = Vector2(8.2890625, 4.3359375)
-texture = ExtResource("3_gee14")
+position = Vector2(558.5001, 325.5)
+scale = Vector2(17.242188, 9.7265625)
+
+[node name="parry_amount" type="Label" parent="CanvasModulate/ui" unique_id=297951511]
+offset_left = 16.0
+offset_top = 77.0
+offset_right = 56.0
+offset_bottom = 100.0
 
 [node name="toxin_bar" type="ProgressBar" parent="CanvasModulate/ui" unique_id=1151274545]
 offset_left = 16.0
@@ -363,9 +456,10 @@ show_percentage = false
 libraries/ = SubResource("AnimationLibrary_1kice")
 
 [node name="camera" type="Sprite2D" parent="CanvasModulate/ui" unique_id=472365692]
-modulate = Color(0.7584184, 0.96789986, 3.080368e-06, 1)
-position = Vector2(582, 329.99997)
-scale = Vector2(9.0078125, 5.734375)
+visible = false
+modulate = Color(0, 1, 0, 1)
+position = Vector2(590.00006, 333.5)
+scale = Vector2(17.890625, 9.9140625)
 texture = ExtResource("3_gee14")
 
 [node name="moveing_enemy_sprite" type="Node2D" parent="CanvasModulate/ui/camera" unique_id=1478143539]
@@ -434,29 +528,29 @@ theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 [node name="Sprite2D" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=714714413]
 visible = false
 z_index = 100
-position = Vector2(-4.329567, 18.136246)
-scale = Vector2(0.320902, 0.43732968)
+position = Vector2(-4.329567, -1.3355694)
+scale = Vector2(0.320902, 0.6536832)
 texture = ExtResource("2_trtic")
 
 [node name="Sprite2D2" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1556492657]
 visible = false
 z_index = 100
-position = Vector2(-2.4423218, 9.591286)
-scale = Vector2(0.111014746, 0.17438692)
+position = Vector2(0.30742264, 1.6138687)
+scale = Vector2(0.37292576, 0.6360214)
 texture = ExtResource("3_ir15t")
 
 [node name="Sprite2D3" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1979925292]
 visible = false
 z_index = 100
-position = Vector2(13.432785, 18.136246)
-scale = Vector2(0.320902, 0.43732968)
+position = Vector2(-1.5650716, 0.403471)
+scale = Vector2(0.38008732, 0.6259346)
 texture = ExtResource("4_ca42v")
 
 [node name="Sprite2D4" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1465077997]
 visible = false
 z_index = 100
-position = Vector2(13.432785, 18.136246)
-scale = Vector2(0.320902, 0.43732968)
+position = Vector2(-0.4751122, -0.050429344)
+scale = Vector2(0.36209607, 0.5906313)
 texture = ExtResource("5_rysoc")
 
 [node name="cam_button1" type="Button" parent="CanvasModulate/ui/camera" unique_id=966800659]
@@ -510,52 +604,142 @@ metadata/_edit_use_anchors_ = true
 
 [node name="cam_button" type="Button" parent="CanvasModulate/ui" unique_id=855912266]
 z_index = 1
-offset_left = 57.0
-offset_top = 576.0
-offset_right = 572.0
-offset_bottom = 641.0
+offset_left = 47.0
+offset_top = 581.0
+offset_right = 533.0
+offset_bottom = 638.0
+theme_override_font_sizes/font_size = 16
 text = "cam
 "
 
 [node name="mask_button" type="Button" parent="CanvasModulate/ui" unique_id=877601788]
 z_index = 1
-offset_left = 601.0
-offset_top = 576.0
-offset_right = 1097.0
-offset_bottom = 642.0
-text = "mask
-"
+offset_left = 629.0
+offset_top = 580.0
+offset_right = 1111.0
+offset_bottom = 638.0
+theme_override_font_sizes/font_size = 16
+text = "mask"
 
 [node name="scroll_L" type="Area2D" parent="CanvasModulate/ui" unique_id=1009538440]
+position = Vector2(-576, -304)
 
 [node name="scroll_L" type="CollisionShape2D" parent="CanvasModulate/ui/scroll_L" unique_id=322439427]
-position = Vector2(158, 322.5)
+position = Vector2(694, 628.5)
 shape = SubResource("RectangleShape2D_evm86")
 
 [node name="scroll_R" type="Area2D" parent="CanvasModulate/ui" unique_id=686383136]
 
 [node name="scroll_R" type="CollisionShape2D" parent="CanvasModulate/ui/scroll_R" unique_id=680830225]
-position = Vector2(1017, 320)
+position = Vector2(1054, 320.5)
 shape = SubResource("RectangleShape2D_u4rsp")
 
-[node name="gen room2" type="Sprite2D" parent="." unique_id=74860848]
-position = Vector2(565, 1675)
+[node name="death_screen" type="ColorRect" parent="CanvasModulate/ui" unique_id=14819794]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("13_bt5mj")
+
+[node name="retry last hour" type="Button" parent="CanvasModulate/ui/death_screen" unique_id=1525338325]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = 34.5
+offset_right = 56.0
+offset_bottom = 77.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Retry Last Hour"
+
+[node name="quit" type="Button" parent="CanvasModulate/ui/death_screen" unique_id=346371567]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.5
+offset_top = 98.5
+offset_right = 64.5
+offset_bottom = 141.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit"
+
+[node name="Label" type="Label" parent="CanvasModulate/ui/death_screen" unique_id=964308907]
+visible = false
+layout_mode = 0
+offset_left = 204.0
+offset_top = 112.0
+offset_right = 960.0
+offset_bottom = 321.0
+theme_override_font_sizes/font_size = 132
+text = "GAME OVER"
+
+[node name="labelTimeShow" type="Label" parent="CanvasModulate/ui" unique_id=2094544956]
+offset_left = 941.0
+offset_top = 72.0
+offset_right = 1103.0
+offset_bottom = 165.0
+
+[node name="jumpscares" type="Node2D" parent="CanvasModulate/ui" unique_id=202715821]
+
+[node name="trapdoor_jscr" type="Sprite2D" parent="CanvasModulate/ui/jumpscares" unique_id=253252013]
+visible = false
+position = Vector2(585.00006, 653.99994)
+scale = Vector2(9.59375, 5.71875)
+texture = ExtResource("3_gee14")
+offset = Vector2(0, -60)
+
+[node name="findguy_jscr" type="Sprite2D" parent="CanvasModulate/ui/jumpscares" unique_id=599998332]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(585.00006, 653.99994)
+scale = Vector2(9.59375, 5.71875)
+texture = ExtResource("3_gee14")
+offset = Vector2(0, -60)
+
+[node name="sorry guys mb" type="ColorRect" parent="CanvasModulate/ui" unique_id=633574367]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.23921569)
+
+[node name="vent" type="Sprite2D" parent="." unique_id=74860848]
+position = Vector2(565, 2000)
 rotation = -3.1415925
-scale = Vector2(11.34, 6.655001)
-texture = ExtResource("4_0tnpc")
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("16_bhx41")
 
 [node name="office" type="Sprite2D" parent="." unique_id=1443081326]
-position = Vector2(592, 299.00003)
-scale = Vector2(10.430259, 7.0377316)
-texture = ExtResource("7_vtaks")
+position = Vector2(582.5, 325)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("15_bt5mj")
 
 [node name="gen room" type="Sprite2D" parent="." unique_id=1300198276]
-position = Vector2(565, 1000)
+position = Vector2(576, 3000)
 rotation = 3.1415927
-scale = Vector2(11.34, 6.655001)
-texture = ExtResource("4_0tnpc")
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("17_bhx41")
+flip_h = true
+flip_v = true
 
 [node name="flashbang" type="PointLight2D" parent="." unique_id=595169284]
+visible = false
 z_index = 10
 position = Vector2(602, 457)
 scale = Vector2(1.40625, 1.328125)
@@ -574,24 +758,31 @@ debug_color = Color(0, 0.6, 0.69803923, 0.41960785)
 [node name="trap_door_enemy" type="StaticBody2D" parent="." unique_id=313528248]
 script = ExtResource("6_kvpfn")
 
-[node name="Sprite2D" type="Sprite2D" parent="trap_door_enemy" unique_id=872848503]
-visible = false
-position = Vector2(344, 577)
-scale = Vector2(0.5859375, 0.5859375)
-texture = ExtResource("3_gee14")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="trap_door_enemy" unique_id=2079258097]
-position = Vector2(340, 578)
+position = Vector2(340, 490)
 shape = SubResource("RectangleShape2D_eow3j")
 disabled = true
 
+[node name="Sprite2D" type="Sprite2D" parent="trap_door_enemy" unique_id=872848503]
+position = Vector2(340, 491.00003)
+scale = Vector2(0.74999994, 0.65801907)
+texture = ExtResource("3_gee14")
+
 [node name="Timer" type="Timer" parent="trap_door_enemy" unique_id=87007535]
-wait_time = 7.0
 one_shot = true
 
 [node name="deathtimer" type="Timer" parent="trap_door_enemy" unique_id=1760478029]
 wait_time = 5.0
 one_shot = true
+
+[node name="parry_time" type="Timer" parent="trap_door_enemy" unique_id=939152923]
+one_shot = true
+
+[node name="cd" type="Timer" parent="trap_door_enemy" unique_id=1547599886]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="trap_door_enemy" unique_id=1758210626]
+libraries/ = SubResource("AnimationLibrary_qnb83")
 
 [node name="vent_munster" type="Node2D" parent="." unique_id=1285336518]
 script = ExtResource("16_1kice")
@@ -603,6 +794,7 @@ scale = Vector2(3.7734375, 2.8046875)
 texture = ExtResource("3_gee14")
 
 [node name="Timer" type="Timer" parent="vent_munster" unique_id=335444832]
+wait_time = 0.5
 one_shot = true
 
 [node name="death_timer" type="Timer" parent="vent_munster" unique_id=1992003066]
@@ -626,12 +818,30 @@ libraries/ = SubResource("AnimationLibrary_bt5mj")
 [node name="fader" type="AnimationPlayer" parent="vent_munster" unique_id=1208897785]
 libraries/ = SubResource("AnimationLibrary_e1j6l")
 
+[node name="parry_time" type="Timer" parent="vent_munster" unique_id=1951282437]
+one_shot = true
+
+[node name="cd" type="Timer" parent="vent_munster" unique_id=1697787702]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="vent_munster" unique_id=2026286730]
+libraries/ = SubResource("AnimationLibrary_qnb83")
+
 [node name="cam_enemy_move" type="Node2D" parent="." unique_id=1948318842]
 script = ExtResource("15_ir15t")
 
 [node name="move_timer" type="Timer" parent="cam_enemy_move" unique_id=1892713737]
-wait_time = 7.0
+wait_time = 0.5
 one_shot = true
+
+[node name="cd" type="Timer" parent="cam_enemy_move" unique_id=574375350]
+one_shot = true
+
+[node name="parry_time" type="Timer" parent="cam_enemy_move" unique_id=1338160899]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="cam_enemy_move" unique_id=506146228]
+libraries/ = SubResource("AnimationLibrary_qnb83")
 
 [node name="cam_enemy_find" type="Node2D" parent="." unique_id=1485564684]
 script = ExtResource("16_ca42v")
@@ -643,6 +853,15 @@ one_shot = true
 [node name="hide2seek" type="Timer" parent="cam_enemy_find" unique_id=1062578332]
 wait_time = 5.0
 one_shot = true
+
+[node name="cd" type="Timer" parent="cam_enemy_find" unique_id=83584998]
+one_shot = true
+
+[node name="parry_time" type="Timer" parent="cam_enemy_find" unique_id=173351047]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="cam_enemy_find" unique_id=231789912]
+libraries/ = SubResource("AnimationLibrary_qnb83")
 
 [node name="energ" type="Node2D" parent="." unique_id=323518147]
 script = ExtResource("17_rysoc")
@@ -672,7 +891,17 @@ one_shot = true
 wait_time = 2.0
 one_shot = true
 
+[node name="cd" type="Timer" parent="Tv_enemy" unique_id=1932115228]
+one_shot = true
+
+[node name="parry_time" type="Timer" parent="Tv_enemy" unique_id=626632891]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Tv_enemy" unique_id=1183202713]
+libraries/ = SubResource("AnimationLibrary_qnb83")
+
 [node name="curtain_caller" type="Node2D" parent="." unique_id=1330254144]
+position = Vector2(-1, 0)
 script = ExtResource("22_37s47")
 
 [node name="Sprite2D" type="Sprite2D" parent="curtain_caller" unique_id=2005839095]
@@ -702,5 +931,6 @@ one_shot = true
 [connection signal="pressed" from="CanvasModulate/ui/camera/cam_button3" to="cameras" method="_on_cam_button_3_pressed"]
 [connection signal="pressed" from="CanvasModulate/ui/camera/cam_button4" to="cameras" method="_on_cam_button_4_pressed"]
 [connection signal="pressed" from="CanvasModulate/ui/mask_button" to="mask_logic" method="_on_mask_button_pressed"]
+[connection signal="pressed" from="CanvasModulate/ui/death_screen/retry last hour" to="CanvasModulate/ui/death_screen" method="_on_retry_last_hour_pressed"]
 [connection signal="body_entered" from="flashbang/Area2D" to="trap_door_enemy" method="_on_area_2d_body_entered"]
 [connection signal="pressed" from="vent_munster/tickle_time" to="vent_munster" method="_on_tickle_time_pressed"]

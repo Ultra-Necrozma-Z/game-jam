@@ -3,6 +3,7 @@ extends Camera2D
 @onready var scroll_r: Area2D = $"../scroll_R"
 @onready var camera: Sprite2D = $"../camera"
 @onready var lever: Node2D = $"../../../stage_areas/lever"
+@onready var stage_areas: Node = $"../../../stage_areas"
 
 var pos:int = 0
 
@@ -15,11 +16,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if camera.visible == false and lever.dragging == false:
-		if pos == 1 and position.x > 420:
-			position.x -= delta * 1000
+		if stage_areas.room == 1:
+			position.x = 565.0
 		
-		elif pos == -1 and position.x < 800:
-			position.x += delta * 1000
+		if pos == 1 and position.x > 450 and stage_areas.room != 1:
+			position.x -= delta * 500
+		
+		elif pos == -1 and position.x < 720 and stage_areas.room != 1:
+			position.x += delta * 500
 		
 		elif pos == 0:
 			position.x += 0

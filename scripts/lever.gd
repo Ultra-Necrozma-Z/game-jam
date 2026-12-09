@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var lever: Node2D = $"."
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var lever_sprite: Sprite2D = $lever_sprite
 @onready var area_2d: Area2D = $Area2D
 
 
@@ -11,7 +11,7 @@ var dragging:bool = false
 var mouseclick:bool = false
 
 func _physics_process(_delta: float) -> void:
-	if abs(sprite_2d.global_rotation_degrees - target_rotate) <= 20:
+	if abs(lever_sprite.global_rotation_degrees - target_rotate) <= 20:
 		power = true
 		target_rotate = randi_range(0, 180)
 
@@ -24,10 +24,10 @@ func _input(event: InputEvent) -> void:
 			else:
 				dragging = false 
 				mouseclick = false
-				sprite_2d.reparent(lever)
+				lever_sprite.reparent(lever)
 
 	if dragging and mouseclick:
-		sprite_2d.reparent(area_2d)
+		lever_sprite.reparent(area_2d)
 		area_2d.look_at(get_global_mouse_position())
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

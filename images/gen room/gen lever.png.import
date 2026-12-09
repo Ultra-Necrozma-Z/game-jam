@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://eystp0kj61fu"
-path="res://.godot/imported/pixil-frame-0 (10).png-1fd5c1bf85501f0e5fae8d21bdb782a5.ctex"
+uid="uid://bk7m0r1l0troi"
+path="res://.godot/imported/gen lever.png-9c129d02419016a1c82c556b3d905a13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/officeStuff/pixil-frame-0 (10).png"
-dest_files=["res://.godot/imported/pixil-frame-0 (10).png-1fd5c1bf85501f0e5fae8d21bdb782a5.ctex"]
+source_file="res://images/gen room/gen lever.png"
+dest_files=["res://.godot/imported/gen lever.png-9c129d02419016a1c82c556b3d905a13.ctex"]
 
 [params]
 
