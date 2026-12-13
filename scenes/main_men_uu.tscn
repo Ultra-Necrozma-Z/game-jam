@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://7blg4n8xm2r6" path="res://images/main menu/im so lonely mark.png" id="1_xfm72"]
 [ext_resource type="FontFile" uid="uid://bbbaia1epv3ew" path="res://images/ARCADECLASSIC.TTF" id="3_uytuj"]
 [ext_resource type="Script" uid="uid://cb5aobqwcg5l7" path="res://scenes/setting options.gd" id="3_wxefu"]
+[ext_resource type="Texture2D" uid="uid://3ufe6oaf8rx4" path="res://pixil-frame-1 (1).png" id="5_wkm48"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cx8na"]
 atlas = ExtResource("1_xfm72")
@@ -133,10 +134,10 @@ autoplay = "default"
 
 [node name="startup" type="Button" parent="." unique_id=1494787652]
 modulate = Color(1, 1, 1, 0)
-offset_left = -211.0
-offset_top = -166.0
-offset_right = 1258.0
-offset_bottom = 762.0
+offset_left = -185.0
+offset_top = -197.0
+offset_right = 1284.0
+offset_bottom = 731.0
 
 [node name="startgame" type="Button" parent="." unique_id=644836247]
 visible = false
@@ -268,6 +269,12 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_wxefu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
 text = "EXIT"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775005916]
+visible = false
+position = Vector2(575, 562)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("5_wkm48")
 
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="toggled" from="Panel/CheckBox" to="Panel" method="_on_check_box_toggled"]
