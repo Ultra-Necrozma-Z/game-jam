@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://dg0sqt7y2mx81"]
+
+[ext_resource type="Script" uid="uid://bdn8bjg3ndp8a" path="res://scenes/main_men_uu.gd" id="1_cx8na"]
+[ext_resource type="Texture2D" uid="uid://7blg4n8xm2r6" path="res://images/main menu/im so lonely mark.png" id="1_xfm72"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx8na"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uytuj"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(2400, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxefu"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(2800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkm48"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(3200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfwnq"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(400, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u03ot"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7l3v"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(1200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ak3fh"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(1600, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqb7x"]
+atlas = ExtResource("1_xfm72")
+region = Rect2(2000, 0, 400, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7nd1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx8na")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uytuj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxefu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkm48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxefu")
+}],
+"loop": 1,
+"name": &"lets-a-go",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfwnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u03ot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7l3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ak3fh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqb7x")
+}],
+"loop": 0,
+"name": &"turing on",
+"speed": 7.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxefu"]
+bg_color = Color(0, 0, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.004, 1.004, 1.004, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uytuj"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 1.0039686, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cx8na"]
+bg_color = Color(0, 0, 0.62352943, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43851784, 0.6127093, 1.004, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wkm48"]
+bg_color = Color(0, 0, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.004, 1.004, 1.004, 1)
+
+[node name="main menUU" type="Node2D" unique_id=1661588489]
+script = ExtResource("1_cx8na")
+
+[node name="tv_time" type="AnimatedSprite2D" parent="." unique_id=25963332]
+position = Vector2(575.99994, 328.99994)
+scale = Vector2(3.3, 3.3)
+sprite_frames = SubResource("SpriteFrames_x7nd1")
+animation = &"turing on"
+autoplay = "default"
+
+[node name="startup" type="Button" parent="." unique_id=1494787652]
+modulate = Color(1, 1, 1, 0)
+offset_left = 276.0
+offset_top = 27.0
+offset_right = 877.0
+offset_bottom = 532.0
+
+[node name="startgame" type="Button" parent="." unique_id=644836247]
+visible = false
+offset_left = 368.0
+offset_top = 240.0
+offset_right = 509.0
+offset_bottom = 290.0
+theme_override_colors/font_pressed_color = Color(0, 0, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_wxefu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
+text = "START!!!!!"
+
+[node name="settings" type="Button" parent="." unique_id=1979049091]
+visible = false
+offset_left = 392.0
+offset_top = 324.0
+offset_right = 533.0
+offset_bottom = 374.0
+theme_override_colors/font_pressed_color = Color(0, 0, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
+text = "Settings"
