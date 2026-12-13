@@ -5,33 +5,51 @@
 [ext_resource type="Script" uid="uid://0biv0h5cvmqs" path="res://scenes/parry.gd" id="1_pl11u"]
 [ext_resource type="Script" uid="uid://buijmkygfkrjt" path="res://scripts/generator_room.gd" id="2_gee14"]
 [ext_resource type="Script" uid="uid://ds6qr3kkmmaw3" path="res://scripts/mask_logic.gd" id="2_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://bx33lh3fvykke" path="res://images/cams/pixil-frame-4.png" id="2_trtic"]
 [ext_resource type="Script" uid="uid://boa5scnw8xkf7" path="res://scripts/game_camera.gd" id="2_u5sy4"]
 [ext_resource type="Script" uid="uid://c34r5vl0wefm7" path="res://scripts/lever.gd" id="3_0tnpc"]
 [ext_resource type="Script" uid="uid://lvpcd2cjdhir" path="res://scenes/la_curtains.gd" id="3_5newe"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_gee14"]
-[ext_resource type="Texture2D" uid="uid://bnfrem6m8y5ue" path="res://images/cams/pixil-frame-5.png" id="3_ir15t"]
 [ext_resource type="Texture2D" uid="uid://n1op2ljececp" path="res://images/cams/pixil-frame-6.png" id="4_ca42v"]
 [ext_resource type="Texture2D" uid="uid://5208kklfliaj" path="res://images/cams/pixil-frame-7.png" id="5_rysoc"]
 [ext_resource type="Script" uid="uid://bap4lxtbyhj5q" path="res://scripts/point_light_2d.gd" id="5_vtaks"]
 [ext_resource type="Script" uid="uid://c1sxrhjesougm" path="res://scripts/trap_door.gd" id="6_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://bk7m0r1l0troi" path="res://images/gen room/gen lever.png" id="9_pl11u"]
+[ext_resource type="Texture2D" uid="uid://ddsiobacvfwak" path="res://images/cams/cam 2.png" id="11_sgl2t"]
+[ext_resource type="Texture2D" uid="uid://bunsrbdf8ykii" path="res://images/cams/cam 3.png" id="12_qouja"]
 [ext_resource type="Script" uid="uid://stwvl62x7txf" path="res://scenes/color_rect.gd" id="13_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://0u5crkiadnq4" path="res://images/officeStuff/office room.png" id="15_bt5mj"]
 [ext_resource type="Script" uid="uid://b2t2ops1ovutl" path="res://scripts/cam_enemy_move.gd" id="15_ir15t"]
 [ext_resource type="Script" uid="uid://dau770sufxre7" path="res://scripts/vent_monster.gd" id="16_1kice"]
 [ext_resource type="Texture2D" uid="uid://p6ldd8ekusja" path="res://images/vent/vent room.png" id="16_bhx41"]
 [ext_resource type="Script" uid="uid://p46a0asajadu" path="res://scripts/cam_enemy_find.gd" id="16_ca42v"]
+[ext_resource type="Texture2D" uid="uid://cygp2sskb76fr" path="res://images/characters/ghost_girl/GhostGirl_Killing.png" id="16_qnb83"]
 [ext_resource type="Texture2D" uid="uid://bl0atas1tql7u" path="res://images/gen room/gen room.png" id="17_bhx41"]
+[ext_resource type="Texture2D" uid="uid://boluvxu8ijp2r" path="res://images/characters/skeledoor/trapdoor_sprites.png" id="17_qouja"]
 [ext_resource type="Script" uid="uid://dx2ibis8csgud" path="res://scripts/energ.gd" id="17_rysoc"]
+[ext_resource type="Texture2D" uid="uid://d4i65csaqdwrv" path="res://images/characters/pirate/WALK THE PLANK YE LANDLUBBER.png" id="18_gxtfn"]
 [ext_resource type="Script" uid="uid://linha6po25eu" path="res://scripts/tv_enemy.gd" id="19_264po"]
 [ext_resource type="Script" uid="uid://mg1jn37rc7mr" path="res://scenes/curtain_caller.gd" id="22_37s47"]
+[ext_resource type="Texture2D" uid="uid://dhlp6ttu3itu0" path="res://images/characters/skeledoor/guydudeyuh.png" id="23_wljb1"]
+[ext_resource type="AudioStream" uid="uid://dlh2akfyefn4v" path="res://sounds/trapdoor_sfx/creeeeeek.mp3" id="24_v2yb1"]
+[ext_resource type="AudioStream" uid="uid://lr6fo24m6rv" path="res://sounds/ghost_girl_sfx/gurlaugh1.mp3" id="25_sgl2t"]
+[ext_resource type="AudioStream" uid="uid://qorcvbn6gdqs" path="res://sounds/ghost_girl_sfx/gurlaugh2.mp3" id="26_qouja"]
+[ext_resource type="AudioStream" uid="uid://cpkyw0xrxwupy" path="res://sounds/ghost_girl_sfx/gurlaugh3.mp3" id="27_wljb1"]
+[ext_resource type="Texture2D" uid="uid://dd4ovmtkdlrs2" path="res://images/characters/pirate/YAR ME MATEYS.png" id="33_js0lu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
 bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 4
+border_width_bottom = 2
+border_color = Color(0.69249386, 0, 0, 1)
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
-bg_color = Color(0, 1, 1, 1)
+bg_color = Color(0, 1, 0, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7uavd"]
 radius = 26.870033
@@ -98,11 +116,203 @@ _data = {
 &"burned_oxy": SubResource("Animation_264po")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_evm86"]
-size = Vector2(226, 649)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u4rsp"]
-size = Vector2(214, 655)
+size = Vector2(275, 650)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wljb1"]
+atlas = ExtResource("16_qnb83")
+region = Rect2(2000, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2yb1"]
+atlas = ExtResource("16_qnb83")
+region = Rect2(1600, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js0lu"]
+atlas = ExtResource("16_qnb83")
+region = Rect2(1200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxtfn"]
+atlas = ExtResource("16_qnb83")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twgab"]
+atlas = ExtResource("16_qnb83")
+region = Rect2(400, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02fa5"]
+atlas = ExtResource("16_qnb83")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7nd1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wljb1")
+}],
+"loop": 1,
+"name": &"PARRIED",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2yb1")
+}],
+"loop": 1,
+"name": &"RUN",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_js0lu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxtfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twgab")
+}],
+"loop": 0,
+"name": &"boutta_kill",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02fa5")
+}],
+"loop": 0,
+"name": &"kill",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nepv3"]
+atlas = ExtResource("17_qouja")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7025r"]
+atlas = ExtResource("17_qouja")
+region = Rect2(400, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4url"]
+atlas = ExtResource("17_qouja")
+region = Rect2(2000, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ool0"]
+atlas = ExtResource("17_qouja")
+region = Rect2(1600, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr1ej"]
+atlas = ExtResource("17_qouja")
+region = Rect2(1200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05nbr"]
+atlas = ExtResource("17_qouja")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bka4f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nepv3")
+}],
+"loop": 1,
+"name": &"PARRIED",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7025r")
+}],
+"loop": 1,
+"name": &"RUN",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4url")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ool0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr1ej")
+}],
+"loop": 0,
+"name": &"boutta_kill",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05nbr")
+}],
+"loop": 0,
+"name": &"kill",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hbvx"]
+atlas = ExtResource("18_gxtfn")
+region = Rect2(1200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8j3a"]
+atlas = ExtResource("18_gxtfn")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ms3bu"]
+atlas = ExtResource("18_gxtfn")
+region = Rect2(400, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ixpq"]
+atlas = ExtResource("18_gxtfn")
+region = Rect2(2000, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk1p3"]
+atlas = ExtResource("18_gxtfn")
+region = Rect2(1600, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8ral"]
+atlas = ExtResource("18_gxtfn")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_32g2u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hbvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8j3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ms3bu")
+}],
+"loop": 1,
+"name": &"boutta_kill_ye",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ixpq")
+}],
+"loop": 1,
+"name": &"damn ye landlubber",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bk1p3")
+}],
+"loop": 1,
+"name": &"im outtta here",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8ral")
+}],
+"loop": 0,
+"name": &"yar har har har",
+"speed": 5.0
+}]
 
 [sub_resource type="Gradient" id="Gradient_fc0e3"]
 offsets = PackedFloat32Array(0.24, 0.6506024, 0.686747)
@@ -119,70 +329,143 @@ fill_from = Vector2(0.5, 0.5)
 radius = 56.18284
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
-size = Vector2(95, 87)
+size = Vector2(109, 107.5)
 
-[sub_resource type="Animation" id="Animation_pl11u"]
-resource_name = "DICK IN ME RN"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/trapdoor_jscr:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(9.594, 0), Vector2(9.59375, 5.71875)]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qswn"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(800, 0, 400, 200)
 
-[sub_resource type="Animation" id="Animation_bhx41"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm0al"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(1200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sl42"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(1200, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaba0"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_458eo"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3rex"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fedci"]
+atlas = ExtResource("23_wljb1")
+region = Rect2(400, 0, 400, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0txl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qswn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm0al")
+}],
+"loop": 0,
+"name": &"bye bye there",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0sl42")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oaba0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_458eo")
+}],
+"loop": 0,
+"name": &"eyeball",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3rex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fedci")
+}],
+"loop": 0,
+"name": &"no ball",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_wljb1"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/trapdoor_jscr:scale")
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/skelle_jscr:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(9.59375, 5.71875)]
+"values": [Vector2(586, 1000)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../CanvasModulate/ui/jumpscares/findguy_jscr:scale")
+tracks/1/path = NodePath("../CanvasModulate/ui/jumpscares/skelle_jscr:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(9.59375, 5.71875)]
+"values": [Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_qnb83"]
-resource_name = "pussy"
+[sub_resource type="Animation" id="Animation_js0lu"]
+resource_name = "fading_lowk_got_taper"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/findguy_jscr:scale")
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/skelle_jscr:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gxtfn"]
+resource_name = "killing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/skelle_jscr:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(9.594, 0), Vector2(9.594, 5.719)]
+"values": [Vector2(586, 1000), Vector2(586, 350)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_qnb83"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_twgab"]
 _data = {
-&"DICK IN ME RN": SubResource("Animation_pl11u"),
-&"RESET": SubResource("Animation_bhx41"),
-&"pussy": SubResource("Animation_qnb83")
+&"RESET": SubResource("Animation_wljb1"),
+&"fading_lowk_got_taper": SubResource("Animation_js0lu"),
+&"killing": SubResource("Animation_gxtfn")
 }
 
 [sub_resource type="Animation" id="Animation_1kice"]
@@ -271,6 +554,165 @@ _data = {
 &"fades": SubResource("Animation_bt5mj")
 }
 
+[sub_resource type="Animation" id="Animation_bhx41"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/Ghostgirl_jscr:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(584.00006, 848)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../CanvasModulate/ui/jumpscares/Ghostgirl_jscr:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_v2yb1"]
+resource_name = "imagin_if_ninja_got_a_low_taper_faaaade"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/Ghostgirl_jscr:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qouja"]
+resource_name = "killing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasModulate/ui/jumpscares/Ghostgirl_jscr:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(584, 855), Vector2(584, 225)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qnb83"]
+_data = {
+&"RESET": SubResource("Animation_bhx41"),
+&"imagin_if_ninja_got_a_low_taper_faaaade": SubResource("Animation_v2yb1"),
+&"killing": SubResource("Animation_qouja")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4re6"]
+atlas = ExtResource("33_js0lu")
+region = Rect2(800, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf7vy"]
+atlas = ExtResource("33_js0lu")
+region = Rect2(400, 0, 400, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8ni1"]
+atlas = ExtResource("33_js0lu")
+region = Rect2(0, 0, 400, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f3kvk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4re6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf7vy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8ni1")
+}],
+"loop": 0,
+"name": &"appear",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_yd4ix"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pirated_jscr:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(586, 837)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pirated_jscr:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_66xif"]
+resource_name = "bye bye"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pirated_jscr:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bnuda"]
+resource_name = "killing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pirated_jscr:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(586, 837), Vector2(586, 325)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0rmfi"]
+_data = {
+&"RESET": SubResource("Animation_yd4ix"),
+&"bye bye": SubResource("Animation_66xif"),
+&"killing": SubResource("Animation_bnuda")
+}
+
 [node name="la juego" type="Node2D" unique_id=1654087356]
 
 [node name="PARRY" type="Node" parent="." unique_id=1752981050]
@@ -289,6 +731,13 @@ script = ExtResource("1_e1j6l")
 
 [node name="entiergametime" type="Timer" parent="TIME SYSTEM" unique_id=838717971]
 wait_time = 360.0
+
+[node name="labelTimeShow" type="Label" parent="TIME SYSTEM" unique_id=2094544956]
+offset_left = 504.0
+offset_top = 529.0
+offset_right = 666.0
+offset_bottom = 617.0
+theme_override_font_sizes/font_size = 64
 
 [node name="cameras" type="Node" parent="." unique_id=366179356]
 script = ExtResource("1_p57ef")
@@ -319,21 +768,20 @@ script = ExtResource("2_gee14")
 
 [node name="to gen" type="Button" parent="stage_areas" unique_id=1879816331]
 z_index = 1
-offset_left = 724.0
-offset_top = 292.0
-offset_right = 1104.0
-offset_bottom = 1282.6543
+offset_left = 1095.0
+offset_top = 240.99998
+offset_right = 2215.0
+offset_bottom = 2624.1775
 scale = Vector2(0.1, 0.107)
 mouse_filter = 1
 text = "Generator Room"
 
 [node name="to office" type="Button" parent="stage_areas" unique_id=747745061]
 z_index = 1
-offset_left = -31.475397
-offset_top = 3146.5813
-offset_right = 175.52457
-offset_bottom = 3433.872
-rotation = -0.1308997
+offset_left = -19.000011
+offset_top = 2889.0002
+offset_right = 187.99995
+offset_bottom = 3211.2043
 scale = Vector2(0.93138045, 0.9975609)
 mouse_filter = 1
 text = "Office"
@@ -368,21 +816,24 @@ rotation = -1.0471976
 script = ExtResource("3_0tnpc")
 
 [node name="energy_bar" type="ProgressBar" parent="stage_areas/lever" unique_id=1189378743]
-offset_left = -2032.4514
-offset_top = 1309.6909
-offset_right = -1979.1487
-offset_bottom = 1433.661
+offset_left = -1822.1868
+offset_top = 1147.8799
+offset_right = -1768.884
+offset_bottom = 1271.85
 rotation = -0.5235988
+scale = Vector2(0.5, 1)
 theme_override_constants/outline_size = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_rysoc")
 theme_override_styles/fill = SubResource("StyleBoxFlat_ssvqc")
 step = 1.0
-value = 100.0
+value = 50.0
+fill_mode = 2
+show_percentage = false
 metadata/_edit_use_anchors_ = true
 
 [node name="lever_sprite" type="Sprite2D" parent="stage_areas/lever" unique_id=952373562]
 z_index = 1
-position = Vector2(-1934.5798, 1283.2083)
+position = Vector2(-1708.5488, 1152.7073)
 rotation = 1.0471976
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("9_pl11u")
@@ -390,16 +841,17 @@ offset = Vector2(-60.5, -9)
 
 [node name="Area2D" type="Area2D" parent="stage_areas/lever" unique_id=2142496009]
 z_index = 1
-position = Vector2(-1937.081, 1278.8774)
+position = Vector2(-1708.5479, 1152.7074)
 rotation = -0.036315575
 
 [node name="Button" type="Button" parent="stage_areas/lever/Area2D" unique_id=236958734]
 modulate = Color(1, 1, 1, 0)
-offset_left = 108.361115
-offset_top = -116.634056
-offset_right = 213.55528
-offset_bottom = 2.4040298
+offset_left = 21.1333
+offset_top = -97.572754
+offset_right = 126.32747
+offset_bottom = 21.465332
 rotation = -0.5235988
+scale = Vector2(0.6, 0.6)
 pivot_offset = Vector2(50, 60)
 mouse_filter = 1
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 0)
@@ -413,7 +865,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="stage_areas/lever/Area2D" unique_id=245917272]
 z_index = 1
-position = Vector2(74.3819, -32.624912)
+position = Vector2(71.572815, -37.9274)
 shape = SubResource("CircleShape2D_7uavd")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1672852112]
@@ -429,11 +881,6 @@ limit_enabled = false
 limit_left = -10000003
 limit_right = 1452
 script = ExtResource("2_u5sy4")
-
-[node name="masked" type="Sprite2D" parent="CanvasModulate/ui" unique_id=385510874]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(558.5001, 325.5)
-scale = Vector2(17.242188, 9.7265625)
 
 [node name="parry_amount" type="Label" parent="CanvasModulate/ui" unique_id=297951511]
 offset_left = 16.0
@@ -455,11 +902,18 @@ show_percentage = false
 [node name="toxic_anim" type="AnimationPlayer" parent="CanvasModulate/ui/toxin_bar" unique_id=631172539]
 libraries/ = SubResource("AnimationLibrary_1kice")
 
+[node name="masked" type="Sprite2D" parent="CanvasModulate/ui" unique_id=385510874]
+visible = false
+modulate = Color(0.06053035, 0.06053035, 0.060530342, 1)
+position = Vector2(574.49994, 326)
+scale = Vector2(8.1484375, 4.078125)
+texture = ExtResource("3_gee14")
+
 [node name="camera" type="Sprite2D" parent="CanvasModulate/ui" unique_id=472365692]
 visible = false
 modulate = Color(0, 1, 0, 1)
-position = Vector2(590.00006, 333.5)
-scale = Vector2(17.890625, 9.9140625)
+position = Vector2(583.99994, 322.65314)
+scale = Vector2(3.6, 3.6)
 texture = ExtResource("3_gee14")
 
 [node name="moveing_enemy_sprite" type="Node2D" parent="CanvasModulate/ui/camera" unique_id=1478143539]
@@ -525,19 +979,11 @@ offset_right = 16.208153
 offset_bottom = 23.36784
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=714714413]
-visible = false
-z_index = 100
-position = Vector2(-4.329567, -1.3355694)
-scale = Vector2(0.320902, 0.6536832)
-texture = ExtResource("2_trtic")
+[node name="Sprite2D" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1840053530]
+texture = ExtResource("11_sgl2t")
 
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1556492657]
-visible = false
-z_index = 100
-position = Vector2(0.30742264, 1.6138687)
-scale = Vector2(0.37292576, 0.6360214)
-texture = ExtResource("3_ir15t")
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=475645674]
+texture = ExtResource("12_qouja")
 
 [node name="Sprite2D3" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1979925292]
 visible = false
@@ -622,16 +1068,16 @@ theme_override_font_sizes/font_size = 16
 text = "mask"
 
 [node name="scroll_L" type="Area2D" parent="CanvasModulate/ui" unique_id=1009538440]
-position = Vector2(-576, -304)
+position = Vector2(-411, -208)
 
 [node name="scroll_L" type="CollisionShape2D" parent="CanvasModulate/ui/scroll_L" unique_id=322439427]
-position = Vector2(694, 628.5)
-shape = SubResource("RectangleShape2D_evm86")
+position = Vector2(554.5, 532.5)
+shape = SubResource("RectangleShape2D_u4rsp")
 
 [node name="scroll_R" type="Area2D" parent="CanvasModulate/ui" unique_id=686383136]
 
 [node name="scroll_R" type="CollisionShape2D" parent="CanvasModulate/ui/scroll_R" unique_id=680830225]
-position = Vector2(1054, 320.5)
+position = Vector2(1020, 324)
 shape = SubResource("RectangleShape2D_u4rsp")
 
 [node name="death_screen" type="ColorRect" parent="CanvasModulate/ui" unique_id=14819794]
@@ -686,12 +1132,6 @@ offset_bottom = 321.0
 theme_override_font_sizes/font_size = 132
 text = "GAME OVER"
 
-[node name="labelTimeShow" type="Label" parent="CanvasModulate/ui" unique_id=2094544956]
-offset_left = 941.0
-offset_top = 72.0
-offset_right = 1103.0
-offset_bottom = 165.0
-
 [node name="jumpscares" type="Node2D" parent="CanvasModulate/ui" unique_id=202715821]
 
 [node name="trapdoor_jscr" type="Sprite2D" parent="CanvasModulate/ui/jumpscares" unique_id=253252013]
@@ -708,6 +1148,27 @@ position = Vector2(585.00006, 653.99994)
 scale = Vector2(9.59375, 5.71875)
 texture = ExtResource("3_gee14")
 offset = Vector2(0, -60)
+
+[node name="Ghostgirl_jscr" type="AnimatedSprite2D" parent="CanvasModulate/ui/jumpscares" unique_id=429880520]
+visible = false
+position = Vector2(584.00006, 848)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_x7nd1")
+animation = &"boutta_kill"
+
+[node name="skelle_jscr" type="AnimatedSprite2D" parent="CanvasModulate/ui/jumpscares" unique_id=391200527]
+visible = false
+position = Vector2(586, 1000)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_bka4f")
+animation = &"PARRIED"
+
+[node name="Pirated_jscr" type="AnimatedSprite2D" parent="CanvasModulate/ui/jumpscares" unique_id=1791329541]
+visible = false
+position = Vector2(586, 837)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_32g2u")
+animation = &"boutta_kill_ye"
 
 [node name="sorry guys mb" type="ColorRect" parent="CanvasModulate/ui" unique_id=633574367]
 visible = false
@@ -726,7 +1187,7 @@ scale = Vector2(3.6, 3.6)
 texture = ExtResource("16_bhx41")
 
 [node name="office" type="Sprite2D" parent="." unique_id=1443081326]
-position = Vector2(582.5, 325)
+position = Vector2(586, 325)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("15_bt5mj")
 
@@ -759,20 +1220,22 @@ debug_color = Color(0, 0.6, 0.69803923, 0.41960785)
 script = ExtResource("6_kvpfn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="trap_door_enemy" unique_id=2079258097]
-position = Vector2(340, 490)
+position = Vector2(321.5, 422)
 shape = SubResource("RectangleShape2D_eow3j")
 disabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="trap_door_enemy" unique_id=872848503]
-position = Vector2(340, 491.00003)
-scale = Vector2(0.74999994, 0.65801907)
-texture = ExtResource("3_gee14")
+[node name="trapdoorsprites" type="AnimatedSprite2D" parent="trap_door_enemy" unique_id=320406790]
+position = Vector2(661, 281)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_g0txl")
+autoplay = "default"
 
 [node name="Timer" type="Timer" parent="trap_door_enemy" unique_id=87007535]
+wait_time = 5.0
 one_shot = true
 
 [node name="deathtimer" type="Timer" parent="trap_door_enemy" unique_id=1760478029]
-wait_time = 5.0
+wait_time = 3.5
 one_shot = true
 
 [node name="parry_time" type="Timer" parent="trap_door_enemy" unique_id=939152923]
@@ -781,33 +1244,35 @@ one_shot = true
 [node name="cd" type="Timer" parent="trap_door_enemy" unique_id=1547599886]
 one_shot = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="trap_door_enemy" unique_id=1758210626]
-libraries/ = SubResource("AnimationLibrary_qnb83")
+[node name="death_anim" type="AnimationPlayer" parent="trap_door_enemy" unique_id=1248455242]
+libraries/ = SubResource("AnimationLibrary_twgab")
+
+[node name="creek_sound" type="AudioStreamPlayer2D" parent="trap_door_enemy" unique_id=414072185]
+stream = ExtResource("24_v2yb1")
 
 [node name="vent_munster" type="Node2D" parent="." unique_id=1285336518]
 script = ExtResource("16_1kice")
 
 [node name="Sprite2D" type="Sprite2D" parent="vent_munster" unique_id=940985415]
 visible = false
-position = Vector2(529.5, 1679.5)
+position = Vector2(566, 2046.9999)
 scale = Vector2(3.7734375, 2.8046875)
 texture = ExtResource("3_gee14")
 
 [node name="Timer" type="Timer" parent="vent_munster" unique_id=335444832]
-wait_time = 0.5
-one_shot = true
-
-[node name="death_timer" type="Timer" parent="vent_munster" unique_id=1992003066]
 wait_time = 5.0
 one_shot = true
 
+[node name="death_timer" type="Timer" parent="vent_munster" unique_id=1992003066]
+wait_time = 6.0
+one_shot = true
+
 [node name="tickle_time" type="Button" parent="vent_munster" unique_id=1346244810]
-visible = false
 modulate = Color(1, 1, 1, 0)
-offset_left = 288.0
-offset_top = 1499.0
-offset_right = 773.0
-offset_bottom = 1864.0
+offset_left = 323.0
+offset_top = 1854.0
+offset_right = 808.0
+offset_bottom = 2219.0
 
 [node name="tickles" type="Timer" parent="vent_munster" unique_id=466867508]
 wait_time = 0.25
@@ -831,7 +1296,7 @@ libraries/ = SubResource("AnimationLibrary_qnb83")
 script = ExtResource("15_ir15t")
 
 [node name="move_timer" type="Timer" parent="cam_enemy_move" unique_id=1892713737]
-wait_time = 0.5
+wait_time = 7.0
 one_shot = true
 
 [node name="cd" type="Timer" parent="cam_enemy_move" unique_id=574375350]
@@ -860,8 +1325,23 @@ one_shot = true
 [node name="parry_time" type="Timer" parent="cam_enemy_find" unique_id=173351047]
 one_shot = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="cam_enemy_find" unique_id=231789912]
+[node name="death_anim" type="AnimationPlayer" parent="cam_enemy_find" unique_id=231789912]
 libraries/ = SubResource("AnimationLibrary_qnb83")
+
+[node name="girl1" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=725274051]
+position = Vector2(588, 620)
+stream = ExtResource("25_sgl2t")
+max_distance = 4096.0
+
+[node name="girl2" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=317107901]
+position = Vector2(588, 620)
+stream = ExtResource("26_qouja")
+max_distance = 4096.0
+
+[node name="girl3" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=494874303]
+position = Vector2(588, 621)
+stream = ExtResource("27_wljb1")
+max_distance = 4096.0
 
 [node name="energ" type="Node2D" parent="." unique_id=323518147]
 script = ExtResource("17_rysoc")
@@ -873,11 +1353,14 @@ one_shot = true
 [node name="Tv_enemy" type="Node2D" parent="." unique_id=1146853568]
 script = ExtResource("19_264po")
 
-[node name="Sprite2D" type="Sprite2D" parent="Tv_enemy" unique_id=82542013]
+[node name="piratesprites" type="AnimatedSprite2D" parent="Tv_enemy" unique_id=346865563]
 visible = false
-position = Vector2(-95.25, 313.75)
-scale = Vector2(0.87890625, 1.4101563)
-texture = ExtResource("3_gee14")
+position = Vector2(585, 327)
+scale = Vector2(3.6, 3.6)
+sprite_frames = SubResource("SpriteFrames_f3kvk")
+animation = &"appear"
+frame = 2
+frame_progress = 1.0
 
 [node name="Timer" type="Timer" parent="Tv_enemy" unique_id=1832204765]
 wait_time = 7.0
@@ -897,8 +1380,9 @@ one_shot = true
 [node name="parry_time" type="Timer" parent="Tv_enemy" unique_id=626632891]
 one_shot = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Tv_enemy" unique_id=1183202713]
-libraries/ = SubResource("AnimationLibrary_qnb83")
+[node name="death_anim" type="AnimationPlayer" parent="Tv_enemy" unique_id=464693360]
+root_node = NodePath("../../CanvasModulate/ui/jumpscares")
+libraries/ = SubResource("AnimationLibrary_0rmfi")
 
 [node name="curtain_caller" type="Node2D" parent="." unique_id=1330254144]
 position = Vector2(-1, 0)
@@ -915,7 +1399,7 @@ wait_time = 5.0
 one_shot = true
 
 [node name="grace" type="Timer" parent="curtain_caller" unique_id=1151295815]
-wait_time = 1.5
+wait_time = 2.0
 one_shot = true
 
 [node name="deathtimer" type="Timer" parent="curtain_caller" unique_id=516352891]

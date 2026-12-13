@@ -15,7 +15,7 @@ extends Node2D
 
 var parried:bool = false
 var angry:bool = false
-var click_amount:int = 1
+var click_amount:int = 0
 var killed:bool = false
 
 func _ready() -> void:

@@ -11,9 +11,12 @@ extends Node2D
 @onready var cd: Timer = $cd
 @onready var parry_time: Timer = $parry_time
 @onready var sorry_guys_mb: ColorRect = $"../CanvasModulate/ui/sorry guys mb"
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var findguy_jscr: Sprite2D = $"../CanvasModulate/ui/jumpscares/findguy_jscr"
+@onready var death_anim: AnimationPlayer = $death_anim
+@onready var ghostgirl_jscr: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/Ghostgirl_jscr"
 @onready var parry: Node = $"../PARRY"
+@onready var girl_1: AudioStreamPlayer2D = $girl1
+@onready var girl_2: AudioStreamPlayer2D = $girl2
+@onready var girl_3: AudioStreamPlayer2D = $girl3
 
 var current_cam:int = 0
 var happy:bool = true
@@ -30,6 +33,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
 		sorry_guys_mb.visible = true
+		ghostgirl_jscr.animation = "PARRIED"
 		parry.parry_cd.stop()
 		parry.cd = false
 		parried = true
@@ -83,9 +87,18 @@ func _process(_delta: float) -> void:
 func find_me():
 	if killed:
 		pass
+	if Globals.death:
+		pass
 	else:
 		var move_chance = randi_range(1, 3)
 		if move_chance == 1:
+			var audio_choice = randi_range(1,3)
+			if audio_choice == 1:
+				girl_1.play()
+			if audio_choice == 2:
+				girl_2.play()
+			if audio_choice == 3:
+				girl_3.play()
 			current_cam = randi_range(1, 4)
 			hide2seek.start()
 			happy = false
@@ -100,35 +113,42 @@ func ded():
 	if Globals.jumpscared == false:
 		Globals.jumpscared = true
 		if Globals.parry_amount == 0:
-			animation_player.play("pussy")# THIS MUST BE CHANGED HAAAHHAHHAHAAHAHAHAHA
+			death_anim.play("killing")
+			ghostgirl_jscr.play("boutta_kill")
 			parry_time.start()
 		elif Globals.parry_amount == 1:
 			parry_time.start(0.7)
-			animation_player.play("pussy", -1, 1.0 / 0.7)# CHANGE THIS WEHN YES 
+			death_anim.play("killing", -1, 1.0 / 0.7)
+			ghostgirl_jscr.play("boutta_kill", 1.3)
 		elif Globals.parry_amount == 2:
 			parry_time.start(0.5)
-			animation_player.play("pussy", -1, 1.0 / 0.5)# THIS TOOOOOOOO
+			death_anim.play("killing", -1, 1.0 / 0.5)
+			ghostgirl_jscr.play("boutta_kill", 1.5)
 		elif Globals.parry_amount == 3:
 			parry_time.start(0.3)
-			animation_player.play("pussy", -1, 1.0 / 0.3)# THIS AS WELL
-		findguy_jscr.visible = true
-		print(parry_time.time_left)
+			death_anim.play("killing", -1, 1.0 / 0.3)
+			ghostgirl_jscr.play("boutta_kill", 1.7)
+		ghostgirl_jscr.modulate.a = 1
+		ghostgirl_jscr.visible = true
 		await parry_time.timeout
 		if parried:
 			sorry_guys_mb.visible = false
 			happy = true
 			Globals.parry_amount += 1
-			findguy_jscr.visible = false# <<<<-----
+			death_anim.play("imagin_if_ninja_got_a_low_taper_faaaade")
+			ghostgirl_jscr.animation = "RUN"
 			Globals.jumpscared = false
 			parried = false
 			cd.start()
 			await cd.timeout
+			ghostgirl_jscr.position.y = 855.0
 			move_timer.start()
 			killed = false
 		elif !parried:
-			print("You have ben FIDNFIDFSNOFFNOISDNf")
 			killed = false
-			findguy_jscr.visible = false
+			ghostgirl_jscr.play("kill")
+			await ghostgirl_jscr.animation_finished
+			ghostgirl_jscr.visible = false
 			Globals.is_dead = true
 	else:
 		killed = false

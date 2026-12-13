@@ -5,6 +5,8 @@ extends ColorRect
 @onready var mask_button: Button = $"../mask_button"
 @onready var label: Label = $Label
 @onready var entiergametime: Timer = $"../../../TIME SYSTEM/entiergametime"
+@onready var mask_logic: Node = $"../../../mask_logic"
+@onready var cameras: Node = $"../../../cameras"
 
 
 func _physics_process(_delta: float) -> void:
@@ -13,6 +15,8 @@ func _physics_process(_delta: float) -> void:
 		appear()
 
 func appear() -> void:
+	cameras.cams = false
+	mask_logic.mask_on = false
 	visible = true
 	retry_last_hour.visible= true
 	quit.visible = true

@@ -68,7 +68,7 @@ func _process(_delta: float) -> void:
 
 func move_it():
 	if !killed:
-		if Globals.current_hour >= 2:
+		if Globals.current_hour >= 0:
 			var move_chance = randi_range(1, 2)
 			if move_chance == 1:
 				print("chungus")
