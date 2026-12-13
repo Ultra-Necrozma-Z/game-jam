@@ -3,11 +3,18 @@ extends Node2D
 @onready var tv_time: AnimatedSprite2D = $tv_time
 @onready var startgame: Button = $startgame
 @onready var settings: Button = $settings
+@onready var panel: Panel = $Panel
+@onready var exit: Button = $Exit
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 
+func _process(_delta: float) -> void:
+	if Globals.winner:
+		sprite_2d.visible = true
 func _ready() -> void:
 	startup.pressed.connect(turn_on)
 	startgame.pressed.connect(intothethickofit)
+	settings.pressed.connect(showsettings)
 
 func turn_on():
 	startup.visible = false
@@ -16,6 +23,18 @@ func turn_on():
 	tv_time.play("lets-a-go")
 	startgame.visible = true
 	settings.visible = true
+	exit.visible = true
+
+func showsettings():
+	panel.visible = true
 
 func intothethickofit():
 	get_tree().change_scene_to_file("res://scenes/game.tscn")
+
+
+func _on_exitsettings_pressed() -> void:
+	panel.visible = false
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()

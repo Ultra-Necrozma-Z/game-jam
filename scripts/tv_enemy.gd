@@ -11,12 +11,14 @@ extends Node2D
 @onready var piratesprites: AnimatedSprite2D = $piratesprites
 @onready var death_anim: AnimationPlayer = $death_anim
 @onready var pirated_jscr: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/Pirated_jscr"
+@onready var yarg: AudioStreamPlayer2D = $yarg
+@onready var har_har: AudioStreamPlayer2D = $"har har"
 
 var killed:bool = false
 var parried:bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if Globals.current_hour <= 0:
+	if Globals.current_hour >= 5:
 		timer.start()
 	timer.timeout.connect(attack)
 
@@ -42,6 +44,11 @@ func _process(_delta: float) -> void:
 func attack():
 	var attack_chance = randi_range(1,3)
 	if attack_chance == 1:
+		var random = randi_range(1,2)
+		if random == 1:
+			yarg.play()
+		if random == 2:
+			har_har.play()
 		piratesprites.play("appear")
 		piratesprites.visible = true
 		grace.start()

@@ -13,12 +13,12 @@ var current_cam_num:int = 1
 @onready var cd: Timer = $cd
 @onready var parry_time: Timer = $parry_time
 @onready var sorry_guys_mb: ColorRect = $"../CanvasModulate/ui/sorry guys mb"
-@onready var trapdoor_jscr: Sprite2D = $"../CanvasModulate/ui/jumpscares/trapdoor_jscr"
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var death_anim: AnimationPlayer = $death_anim
+@onready var ball: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/ball"
 
 
 func _ready() -> void:
-	if Globals.current_hour >= 2:
+	if Globals.current_hour >= 3:
 		move_timer.start()
 	move_timer.timeout.connect(move_it)
 
@@ -26,7 +26,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
-		print(" GO AND TRY TO STOP ME")
+		ball.animation = "parr"
 		sorry_guys_mb.visible = true
 		parry.parry_cd.stop()
 		parry.cd = false
@@ -67,7 +67,7 @@ func _process(_delta: float) -> void:
 			sprite_cam_4.visible = true
 
 func move_it():
-	if !killed:
+	if !killed or Globals.is_dead:
 		if Globals.current_hour >= 0:
 			var move_chance = randi_range(1, 2)
 			if move_chance == 1:
@@ -86,36 +86,43 @@ func ded():
 	if Globals.jumpscared == false:
 		Globals.jumpscared = true
 		if Globals.parry_amount == 0:
-			animation_player.play("DICK IN ME RN")# THIS MUST BE CHANGED HAAAHHAHHAHAAHAHAHAHA
+			death_anim.play("slide")# THIS MUST BE CHANGED HAAAHHAHHAHAAHAHAHAHA
 			parry_time.start()
+			ball.play("bout")
 		elif Globals.parry_amount == 1:
 			parry_time.start(0.7)
-			animation_player.play("DICK IN ME RN", -1, 1.0 / 0.7)# CHANGE THIS WEHN YES 
+			death_anim.play("slide", -1, 1.0 / 0.7)# CHANGE THIS WEHN YES 
+			ball.play("bout", 1.3)
 		elif Globals.parry_amount == 2:
 			parry_time.start(0.5)
-			animation_player.play("DICK IN ME RN", -1, 1.0 / 0.5)# THIS TOOOOOOOO
+			death_anim.play("slide", -1, 1.0 / 0.5)# THIS TOOOOOOOO
+			ball.play("bout", 1.5)
 		elif Globals.parry_amount == 3:
 			parry_time.start(0.3)
-			animation_player.play("DICK IN ME RN", -1, 1.0 / 0.3)# THIS AS WELL
-		trapdoor_jscr.visible = true
+			death_anim.play("slide", -1, 1.0 / 0.3)# THIS AS WELL
+			ball.play("bout", 1.7)
+		ball.visible = true
+		ball.modulate.a = 1
 		print(parry_time.time_left)
 		await parry_time.timeout
 		if parried:
-			print("SYSIPHYS FOOLHARDY")
 			sorry_guys_mb.visible = false
+			ball.animation = "run"
 			current_cam_num = 2
 			Globals.parry_amount += 1
-			trapdoor_jscr.visible = false# <<<<-----
+			ball.visible = false# <<<<-----
 			Globals.jumpscared = false
 			parried = false
 			cd.start()
 			await cd.timeout
+			ball.position.y = 811.0
 			move_timer.start()
 			killed = false
 		elif !parried:
-			print("SCHMOOVER MADE SOME MOOOOVES")
+			ball.play("kil")
+			await ball.animation_finished
 			killed = false
-			trapdoor_jscr.visible = false
+			ball.visible = false
 			Globals.is_dead = true
 	else:
 		killed = false

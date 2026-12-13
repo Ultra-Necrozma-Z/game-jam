@@ -12,7 +12,7 @@ var choose_your_door:bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	timer.timeout.connect(call_them_curtains)
-	if Globals.current_hour == 20:
+	if Globals.current_hour >= 400:
 		timer.start()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

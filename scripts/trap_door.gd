@@ -19,7 +19,8 @@ var killed:bool = false
 var parried:bool = false
 
 func _ready() -> void:
-	timer.start()
+	if Globals.current_hour >= 2:
+		timer.start()
 	timer.timeout.connect(move_check)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -39,7 +40,7 @@ func _process(_delta: float) -> void:
 			ded()
 
 func move_check():
-	if !killed:
+	if !killed or Globals.is_dead:
 		var check_if_comes = randi_range(1, 3)
 		if check_if_comes == 1:
 			var sans_check = randi_range(1, 2)

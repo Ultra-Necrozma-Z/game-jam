@@ -4,6 +4,8 @@ extends Node2D
 @onready var lever: Node2D = $"../stage_areas/lever"
 @onready var canvas_modulate: CanvasModulate = $"../CanvasModulate"
 @onready var eng_sap: Timer = $eng_sap
+@onready var cameras: Node = $"../cameras"
+@onready var camera: Sprite2D = $"../CanvasModulate/ui/camera"
 
 var energy:int = 100
 var powerout:bool = false
@@ -24,6 +26,9 @@ func _process(_delta: float) -> void:
 			energy_bar.value += 5
 		if energy > 100:
 			energy = 100
+	elif powerout:
+		cameras.cams = false
+		camera.visible = false
 
 func sappin():
 	if energy > 0:

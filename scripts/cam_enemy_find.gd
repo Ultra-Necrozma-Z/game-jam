@@ -87,7 +87,7 @@ func _process(_delta: float) -> void:
 func find_me():
 	if killed:
 		pass
-	if Globals.death:
+	if Globals.is_dead:
 		pass
 	else:
 		var move_chance = randi_range(1, 3)

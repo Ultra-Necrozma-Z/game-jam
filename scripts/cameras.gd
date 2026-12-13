@@ -11,6 +11,7 @@ var cam_num:int = 1
 @onready var sprite_2d_2: Sprite2D = $"../CanvasModulate/ui/camera/Sprite2D2"
 @onready var sprite_2d_3: Sprite2D = $"../CanvasModulate/ui/camera/Sprite2D3"
 @onready var sprite_2d_4: Sprite2D = $"../CanvasModulate/ui/camera/Sprite2D4"
+@onready var energ: Node2D = $"../energ"
 
 
 func _ready() -> void:
@@ -26,8 +27,10 @@ func open_camera():
 		cams = false
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("cams") and Globals.is_dead == false:
+	if Input.is_action_just_pressed("cams") and Globals.is_dead == false and energ.powerout:
 		open_camera()
+	if Globals.cambut == false:
+		cam_button.visible = false
 	if cams:
 		cam_button_1.visible = true
 		cam_button_2.visible = true

@@ -1,0 +1,163 @@
+{
+	"1" : {
+		"text": "Hello Contestent! (click to continue)",
+
+		"next": "1a",
+	},
+	"1a" : {
+		"text": "I'm glad you made it to the premiere of our new show...",
+		"next": "1b",
+	},
+	"1b" : {
+		"text": "Murdered Live! The show where the average joe survives an onslaught of competitors with the chance to win one million dollars!",
+		"next": "1c",
+	},
+	"1c" : {
+		"text": "Since I like ya, I'll give you a rundown of each of your competitors, free of charge",
+		"next": "1d",
+	},
+	"1d": {
+		"text": "First theres the girl, all ya gotta do is listen for her laugh and then look for her on the cameras",
+		"next": "1e",
+	},
+	"1e": {
+		"text": "Oh, seems that it in terms of competitors for now, but make sure to wind the generator or say sayonara to those cameras",
+		"next": "1f",
+	},
+	"1f": {
+		"text": "Remember you can open the cams with your {z} key and if your time it right, parry your competitors with the {c} key",
+		"next":"1g",
+	},
+	"1g": {
+		"text": "Thats all I have to tell you for now, see you in a hour!",
+		"next": "1h",
+	},
+	"1h": {
+		"text": "stop",
+		"next": "1i",
+	},
+	"1i": {
+		"text": "yo",
+		"next": "mama",
+	},
+	"2": {
+		"text": "Hey bud hows the last hour been? Great? Great!",
+		"next": "2a",
+	},
+	"2a": {
+		"text": "Now you've gotta deal with this skelleton with a trapdoor glued to his head (he's pretty weird)",
+		"next": "2b",
+	},
+	"2b": {
+		"text": "Make sure to flash him when his eye is glowing and you should be fine!",
+		"next": "2c",
+	},
+	"2c": {
+		"text": "stop",
+		"next": "2d",
+	},
+	"2d": {
+		"text": "yo mama 2",
+		"next": "shredders revenge",
+	},
+	"3": {
+		"text": "Hey, hey look whos still alive! Looks like my tips have been pulling their weight",
+		"next": "3b",
+	},
+	"3b": {
+		"text": "The new guy this hour is this weird floating eyeball",
+		"next": "3c",
+	},
+	"3c": {
+		"text": "Just make sure to occasionally look at him through the cams and that should do the trick",
+		"next": "3d",
+	},
+	"3d": {
+		"text": "I'll be back in an hour!",
+		"next": "3e",
+	},
+	"3e": {
+		"text": "stop",
+		"next": "3f",
+	},
+	"3f": {
+		"text": "oh no my table",
+		"next": "its broken",
+	},
+	"4": {
+		"text": "Guess whos back!",
+		"next": "4a",
+	},
+	"4a": {
+		"text": "Going forward you need to start checking the vents because your next competitor is a giant spider!",
+		"next": "4b",
+	},
+	"4b": {
+		"text": "As long as you give them tickles they're cool though, see ya in a hour!",
+		"next": "4c",
+	},
+	"4c": {
+		"text": "stop",
+		"next": "4d",
+	},
+	"4d": {
+		"text": "hello my dear",
+		"next": "dont ever disapear",
+	},
+	"5": {
+		"text": "Hope your ready to sail the seven seas because your next competitor is an honest to God pirate!",
+		"next": "5b",
+	},
+	"5b": {
+		"text": "When you here him yell his pirate cries put on that double eyepatch so he thinks you're part of his crew",
+		"next": "5c",
+	},
+	"5c" : {
+		"text": "Just make sure not to leave it on too long cus the fumes are toxic to the human body!",
+		"next": "5d",
+	},
+	"5d" : {
+		"text": "And dont forget you can equip the mask with the {x} button!",
+		"next": "5e",
+	},
+	"5e" : {
+		"text": "Anyways, stay strong my friend, the ends in sight!",
+		"next": "5f",
+	},
+	"5f": {
+		"text": "stop",
+		"next": "5g",
+	"5g": {
+		"text": "I wanna go home man",
+		"next": "HAHAHAHAHAHAHAHAHHAHAAAAHAHAHAHAHAHAHHHAHAHIM JUS TH E JOEK TBFDJDHFJJKLBABBBBABAABBTYBYYYYY",
+	},
+	},
+	"6": {
+		"text": "Hey buddy...",
+		"next": "6b",
+	},
+	"6b": {
+		"text" : "So no new competitor for this hour so thats nice...",
+		"next": "6c",
+	},
+	"6c": {
+		"text": "Buuuut we are gonna have to increase the speed of the entire universe to satisfy the low attention span of our viewers",
+		"next": "6d",
+	},
+	"6d": {
+		"text": "Less than an hour is between you and that one million dollars!",
+		"next": "6e",
+	},
+	"6e": {
+		"text": "Go get 'em tiger!",
+		"next": "6f",
+	},
+	"6f": {
+		"text": "stop",
+		"next": "6odafasdkjhasdfjlhka",
+	},
+	"6odafasdkjhasdfjlhka": {
+		"text": "IM FRREEE FREEEEEEEEEEEEEEEEEEEEEEEE",
+		"next": "DAMN BUGS",
+	},
+}

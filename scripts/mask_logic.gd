@@ -15,6 +15,8 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mask"):
 		put_on_mask()
 		
+	if Globals.maskbut == false:
+		mask_button.visible = false
 	if mask_on:
 		toxin_bar.value -= .4
 	elif !mask_on and toxin_bar.value <= 100 and !burnout:

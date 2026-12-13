@@ -20,10 +20,10 @@ func _process(delta: float) -> void:
 			position.x = 565.0
 		
 		if pos == 1 and position.x > 450 and stage_areas.room != 1:
-			position.x -= delta * 600
+			position.x -= delta * 700
 		
 		elif pos == -1 and position.x < 720 and stage_areas.room != 1:
-			position.x += delta * 600
+			position.x += delta * 700
 		
 		elif pos == 0:
 			position.x += 0
