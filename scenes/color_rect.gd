@@ -23,10 +23,12 @@ var called:bool = false
 func _ready() -> void:
 	animation_player.play("fade")
 	Globals.parry_amount = 0
-	Globals.jumpscared = false
+	Globals.jumpscared = true
 	Globals.is_dead = false
 
 func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("PARRY"):
+		Globals.is_dead = true
 	if Globals.is_dead == true:
 		entiergametime.stop()
 		announcer_mesg.visible = false

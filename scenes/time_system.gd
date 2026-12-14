@@ -4,10 +4,12 @@ extends Node
 @onready var energ: Node2D = $"../energ"
 @onready var ff_effect: AnimatedSprite2D = $"../CanvasModulate/ui/FF effect"
 @onready var cam_enemy_move: Node2D = $"../cam_enemy_move"
+@onready var animation_player: AnimationPlayer = $"../CanvasModulate/AnimationPlayer"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	entiergametime.timeout.connect(winner)
+	await animation_player.animation_finished
 	if Globals.current_hour == 1:
 		entiergametime.start(300)
 	if Globals.current_hour == 2:

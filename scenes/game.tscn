@@ -1701,7 +1701,6 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0.23921569)
 
 [node name="ColorRect" type="ColorRect" parent="CanvasModulate/ui" unique_id=618279954]
-visible = false
 z_index = 4096
 offset_right = 1197.0
 offset_bottom = 655.0

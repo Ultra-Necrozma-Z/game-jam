@@ -7,12 +7,14 @@ extends Node
 @onready var skip: Button = $"../CanvasModulate/ui/skip"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var color_rect: ColorRect = $"../CanvasModulate/ui/ColorRect"
-var t1:bool = false
-var t2:bool = false
-var t3:bool = false
-var t4:bool = false
-var t5:bool = false
-var t6:bool = false
+var dialogue_triggers = {
+	60:  {"id": "6", "triggered": false},
+	120: {"id": "5", "triggered": false},
+	180: {"id": "4", "triggered": false},
+	240: {"id": "3", "triggered": false},
+	300: {"id": "2", "triggered": false},
+	360: {"id": "1", "triggered": false}
+}
 
 @export_file("*.txt") var jsonsrc
 var scene_script : Dictionary
@@ -58,6 +60,7 @@ func skipper():
 	text_label.visible = false
 
 func _process(_delta: float) -> void:
+	checktimers()
 	if Input.is_action_just_pressed("click") and text_label.visible == true:
 		next()
 	if text_label.visible == true:
@@ -68,27 +71,25 @@ func _process(_delta: float) -> void:
 	elif text_label.visible == false:
 		skip.visible = false
 		get_tree().paused = false
-	if entiergametime.time_left <= 60 and t6 == false:
-		animation_player.play("up")
-		t6 = true
-		trigger_dialogue("6")
-	if entiergametime.time_left <= 120 and t5 == false:
-		animation_player.play("up")
-		t5 = true
-		trigger_dialogue("5")
-	if entiergametime.time_left <= 180 and t4 == false:
-		animation_player.play("up")
-		t4 = true
-		trigger_dialogue("4")
-	if entiergametime.time_left <= 240 and t3 == false:
-		animation_player.play("up")
-		t3 = true
-		trigger_dialogue("3")
-	if entiergametime.time_left <= 300 and t2 == false:
-		animation_player.play("up")
-		t2 = true
-		trigger_dialogue("2")
-	if entiergametime.time_left <= 360 and t1 == false and color_rect.color.a == 0:
-		animation_player.play("up")
-		t1 = true
-		trigger_dialogue("1")
+
+func checktimers() -> void:
+	if color_rect.color.a != 0:
+		return
+		
+	var time = entiergametime.time_left
+	
+	for threshold in dialogue_triggers:
+		var data = dialogue_triggers[threshold]
+		if time <= threshold and not data.triggered:
+			animation_player.play("up")
+			data.triggered = true
+			trigger_dialogue(data.id)
+			break 
+
+
+func checkpointed(checkpoint_time: float) -> void:
+	for thres in dialogue_triggers:
+		if thres <= checkpoint_time:
+			dialogue_triggers[thres].triggered = false
+		else:
+			dialogue_triggers[thres].triggered = true
