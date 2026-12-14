@@ -17,6 +17,8 @@ func _process(_delta: float) -> void:
 		
 	if Globals.maskbut == false:
 		mask_button.visible = false
+	if Globals.maskbut == true and !Globals.is_dead:
+		mask_button.visible = true
 	if mask_on:
 		toxin_bar.value -= .4
 	elif !mask_on and toxin_bar.value <= 100 and !burnout:

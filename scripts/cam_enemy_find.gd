@@ -17,6 +17,8 @@ extends Node2D
 @onready var girl_1: AudioStreamPlayer2D = $girl1
 @onready var girl_2: AudioStreamPlayer2D = $girl2
 @onready var girl_3: AudioStreamPlayer2D = $girl3
+@onready var oh: AudioStreamPlayer2D = $OH
+@onready var energ: Node2D = $"../energ"
 
 var current_cam:int = 0
 var happy:bool = true
@@ -31,7 +33,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
+		oh.play()
 		sorry_guys_mb.visible = true
 		ghostgirl_jscr.animation = "PARRIED"
 		parry.parry_cd.stop()
@@ -42,16 +46,16 @@ func _process(_delta: float) -> void:
 		await parry.parryin.timeout
 		parry_time.timeout.emit()
 	if !killed:
-		if hide2seek.is_stopped() and !happy:
+		if hide2seek.is_stopped() and !happy and !killed:
 			ded()
-		if current_cam == cameras.cam_num and finded.is_hovered():
+		if current_cam == cameras.cam_num and finded.is_hovered() and !energ.powerout:
 			sprite_cam_1.visible = false
 			sprite_cam_2.visible = false
 			sprite_cam_3.visible = false
 			sprite_cam_4.visible = false
 			happy = true
 			current_cam = 0
-		if current_cam !=  cameras.cam_num or killed:
+		if current_cam != cameras.cam_num or killed:
 			sprite_cam_1.visible = false
 			sprite_cam_2.visible = false
 			sprite_cam_3.visible = false
@@ -103,6 +107,7 @@ func find_me():
 			hide2seek.start()
 			happy = false
 			await hide2seek.timeout
+			print(happy)
 			if !killed:
 				move_timer.start()
 		else:
@@ -110,9 +115,12 @@ func find_me():
 
 func ded():
 	killed = true
+	print(Globals.jumpscared)
+	current_cam = 0
 	if Globals.jumpscared == false:
 		Globals.jumpscared = true
-		if Globals.parry_amount == 0:
+		print("ya papi")
+		if Globals.parry_amount <= 0:
 			death_anim.play("killing")
 			ghostgirl_jscr.play("boutta_kill")
 			parry_time.start()
@@ -124,7 +132,7 @@ func ded():
 			parry_time.start(0.5)
 			death_anim.play("killing", -1, 1.0 / 0.5)
 			ghostgirl_jscr.play("boutta_kill", 1.5)
-		elif Globals.parry_amount == 3:
+		elif Globals.parry_amount >= 3:
 			parry_time.start(0.3)
 			death_anim.play("killing", -1, 1.0 / 0.3)
 			ghostgirl_jscr.play("boutta_kill", 1.7)

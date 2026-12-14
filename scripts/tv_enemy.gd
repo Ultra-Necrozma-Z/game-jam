@@ -13,19 +13,22 @@ extends Node2D
 @onready var pirated_jscr: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/Pirated_jscr"
 @onready var yarg: AudioStreamPlayer2D = $yarg
 @onready var har_har: AudioStreamPlayer2D = $"har har"
+@onready var static_justromanticthewaythingsused_to_beeeeee: AudioStreamPlayer2D = $"static_justromanticthewaythingsused to beeeeee"
+@onready var oh: AudioStreamPlayer2D = $OH
 
+
+var started:bool = false
 var killed:bool = false
 var parried:bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if Globals.current_hour >= 5:
-		timer.start()
 	timer.timeout.connect(attack)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
+		oh.play()
 		pirated_jscr.animation = "damn ye landlubber"
 		sorry_guys_mb.visible = true
 		parry.parry_cd.stop()
@@ -40,7 +43,9 @@ func _process(_delta: float) -> void:
 			deathtimer.stop()
 			deathtimer.timeout.emit()
 			winner()
-
+	if Globals.current_hour >= 4 and !started:
+		started = true
+		timer.start()
 func attack():
 	var attack_chance = randi_range(1,3)
 	if attack_chance == 1:
@@ -53,8 +58,10 @@ func attack():
 		piratesprites.visible = true
 		grace.start()
 		await grace.timeout
+		static_justromanticthewaythingsused_to_beeeeee.play()
 		deathtimer.start()
 		await deathtimer.timeout
+		static_justromanticthewaythingsused_to_beeeeee.stop()
 		if !killed:
 			piratesprites.play_backwards("appear")
 			await piratesprites.animation_finished
@@ -68,7 +75,7 @@ func winner():
 	killed = true
 	if Globals.jumpscared == false:
 		Globals.jumpscared = true
-		if Globals.parry_amount == 0:
+		if Globals.parry_amount <= 0:
 			death_anim.play("killing")
 			pirated_jscr.play("boutta_kill_ye")
 			parry_time.start()
@@ -80,7 +87,7 @@ func winner():
 			parry_time.start(0.5)
 			death_anim.play("killing", -1, 1.0 / 0.5)
 			pirated_jscr.play("boutta_kill_ye", 1.5)
-		elif Globals.parry_amount == 3:
+		elif Globals.parry_amount >= 3:
 			parry_time.start(0.3)
 			death_anim.play("killing", -1, 1.0 / 0.3)
 			pirated_jscr.play("boutta_kill_ye", 1.7)

@@ -4,17 +4,19 @@ extends Node
 @onready var text_label: Label = $"../CanvasModulate/ui/Text label"
 @onready var skip: Button = $"../CanvasModulate/ui/skip"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var color_rect: ColorRect = $"../CanvasModulate/ui/ColorRect"
 
-@export_file("*.json") var jsonsrc
+@export_file("*.txt") var jsonsrc
 var scene_script : Dictionary
 var current_block : Dictionary
 var next_block : Dictionary
 var checkpoint:bool = false
 
 func _ready() -> void:
-	get_json("res://text/text.json.txt")
-	load_block(current_block)
 	skip.pressed.connect(skipper)
+	get_json("res://text/text.txt")
+
+
 
 func get_json(src: String):
 	var jsontext = FileAccess.get_file_as_string(src)
@@ -76,7 +78,7 @@ func _process(_delta: float) -> void:
 		animation_player.play("up")
 		Globals.t2 = true
 		trigger_dialogue("2")
-	if entiergametime.time_left <= 360 and Globals.t1 == false:
+	if entiergametime.time_left <= 360 and Globals.t1 == false and color_rect.color.a == 0:
 		animation_player.play("up")
 		Globals.t1 = true
 		trigger_dialogue("1")

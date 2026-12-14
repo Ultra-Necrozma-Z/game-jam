@@ -2,7 +2,7 @@ extends Node2D
 
 var parried:bool = false
 var killed:bool = false
-var current_cam_num:int = 1
+var current_cam_num:int = 0
 @onready var move_timer: Timer = $move_timer
 @onready var cameras: Node = $"../cameras"
 @onready var sprite_cam_1: Sprite2D = $"../CanvasModulate/ui/camera/moveing_enemy_sprite/sprite_cam_1"
@@ -15,17 +15,17 @@ var current_cam_num:int = 1
 @onready var sorry_guys_mb: ColorRect = $"../CanvasModulate/ui/sorry guys mb"
 @onready var death_anim: AnimationPlayer = $death_anim
 @onready var ball: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/ball"
-
+@onready var oh: AudioStreamPlayer2D = $OH
+var started:bool = false
 
 func _ready() -> void:
-	if Globals.current_hour >= 3:
-		move_timer.start()
 	move_timer.timeout.connect(move_it)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
+		oh.play()
 		ball.animation = "parr"
 		sorry_guys_mb.visible = true
 		parry.parry_cd.stop()
@@ -35,9 +35,11 @@ func _process(_delta: float) -> void:
 		Globals.hitstop_short()
 		await parry.parryin.timeout
 		parry_time.timeout.emit()
-
+	if Globals.current_hour >= 2 and !started:
+		started = true
+		move_timer.start()
 	if cameras.cams:
-		if current_cam_num == cameras.cam_num:
+		if current_cam_num == cameras.cam_num and Globals.current_hour >= 2:
 			move_timer.start()
 
 		if current_cam_num !=  cameras.cam_num:
@@ -85,7 +87,7 @@ func ded():
 	killed = true
 	if Globals.jumpscared == false:
 		Globals.jumpscared = true
-		if Globals.parry_amount == 0:
+		if Globals.parry_amount <= 0:
 			death_anim.play("slide")# THIS MUST BE CHANGED HAAAHHAHHAHAAHAHAHAHA
 			parry_time.start()
 			ball.play("bout")
@@ -97,7 +99,7 @@ func ded():
 			parry_time.start(0.5)
 			death_anim.play("slide", -1, 1.0 / 0.5)# THIS TOOOOOOOO
 			ball.play("bout", 1.5)
-		elif Globals.parry_amount == 3:
+		elif Globals.parry_amount >= 3:
 			parry_time.start(0.3)
 			death_anim.play("slide", -1, 1.0 / 0.3)# THIS AS WELL
 			ball.play("bout", 1.7)

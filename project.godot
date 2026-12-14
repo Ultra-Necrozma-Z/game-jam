@@ -24,6 +24,7 @@ Globals="*uid://cr05ofbks21f"
 window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://bomesx0xklom0"
 
 [input]
 
@@ -56,3 +57,5 @@ PARRY={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="forward_plus"

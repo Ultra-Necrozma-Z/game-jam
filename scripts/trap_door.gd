@@ -12,20 +12,21 @@ extends StaticBody2D
 @onready var death_anim: AnimationPlayer = $death_anim
 @onready var skelle_jscr: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/skelle_jscr"
 @onready var creek_sound: AudioStreamPlayer2D = $creek_sound
+@onready var OH: AudioStreamPlayer2D = $OH
 
+var started:bool = false
 var sans:bool = false
 var is_happy:bool = true
 var killed:bool = false
 var parried:bool = false
 
 func _ready() -> void:
-	if Globals.current_hour >= 2:
-		timer.start()
 	timer.timeout.connect(move_check)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
+		OH.play()
 		skelle_jscr.animation = "PARRIED"
 		sorry_guys_mb.visible = true
 		parry.parry_cd.stop()
@@ -38,6 +39,9 @@ func _process(_delta: float) -> void:
 	if !killed:
 		if deathtimer.is_stopped() and !is_happy:
 			ded()
+	if Globals.current_hour >= 1 and !started:
+		started = true
+		timer.start()
 
 func move_check():
 	if !killed or Globals.is_dead:
@@ -53,7 +57,7 @@ func move_check():
 				sans = false
 				is_happy = false
 				trapdoorsprites.play("eyeball")
-				deathtimer.start(5)
+				deathtimer.start(4)
 			collision_shape_2d.disabled = false
 			await deathtimer.timeout
 			if !killed:
@@ -75,7 +79,7 @@ func ded():
 			parry_time.start()
 			death_anim.play("killing")
 			skelle_jscr.play("boutta_kill")
-		elif Globals.parry_amount == 1:
+		elif Globals.parry_amount <= 1:
 			parry_time.start(0.7)
 			death_anim.play("killing",-1, 1.0 / 0.7)
 			skelle_jscr.play("boutta_kill", 1.3)
@@ -83,7 +87,7 @@ func ded():
 			parry_time.start(0.5)
 			death_anim.play("killing", -1, 1 / .5)
 			skelle_jscr.play("boutta_kill", 1.5)
-		elif Globals.parry_amount == 3:
+		elif Globals.parry_amount >= 3:
 			parry_time.start(0.3)
 			death_anim.play("killing",-1, 1.0 / 0.3)
 			skelle_jscr.play("boutta_kill", 1.7)

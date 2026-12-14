@@ -8,10 +8,11 @@ func _ready() -> void:
 	entiergametime.timeout.connect(winner_winner)
 
 func winner_winner():
+	Engine.time_scale = 1
 	visible = true
 	label.visible = true
 	Globals.winner = true
 	audio_stream_player_2d.play()
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main_men_uu.tscn")
+	get_tree().change_scene_to_file.bind("res://scenes/main_men_uu.tscn").call_deferred()

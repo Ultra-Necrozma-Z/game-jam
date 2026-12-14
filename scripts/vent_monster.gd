@@ -13,21 +13,21 @@ extends Node2D
 @onready var death_anim: AnimationPlayer = $death_anim
 @onready var spooder: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/spooder"
 @onready var ventthump: AudioStreamPlayer2D = $ventthump
+@onready var oh: AudioStreamPlayer2D = $OH
 
-
+var started:bool = false
 var parried:bool = false
 var angry:bool = false
 var click_amount:int = 0
 var killed:bool = false
 
 func _ready() -> void:
-	if Globals.current_hour >= 4:
-		timer.start()
 	timer.timeout.connect(monster_mash)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
+		oh.play()
 		spooder.animation = "parried"
 		sorry_guys_mb.visible = true
 		parry.parry_cd.stop()
@@ -37,14 +37,17 @@ func _process(_delta: float) -> void:
 		parry_time.stop()
 		await parry.parryin.timeout
 		parry_time.timeout.emit()
+	if Globals.current_hour >= 3 and !started:
+		started = true
+		timer.start()
 	if !killed:
 		if angry and tickles.is_stopped():
 			animated_sprite_2d.animation = "default"
 		else:
 			animated_sprite_2d.animation = "tickled"
 		if angry and click_amount == 0:
+			animated_sprite_2d.rotation_degrees = 0
 			fader.play("fades")
-			
 			tickle_time.visible = false
 			angry = false
 		if death_timer.is_stopped() and angry:
@@ -93,7 +96,7 @@ func ded():
 	killed = true
 	if Globals.jumpscared == false:
 		Globals.jumpscared = true
-		if Globals.parry_amount == 0:
+		if Globals.parry_amount <= 0:
 			death_anim.play("rise")
 			spooder.play("bouta")
 			parry_time.start()
@@ -105,7 +108,7 @@ func ded():
 			parry_time.start(0.5)
 			spooder.play("bouta", 1.5)
 			death_anim.play("rise", -1, 1.0 / 0.5)
-		elif Globals.parry_amount == 3:
+		elif Globals.parry_amount >= 3:
 			spooder.play("bouta", 1.7)
 			parry_time.start(0.3)
 			death_anim.play("rise", -1, 1.0 / 0.3)

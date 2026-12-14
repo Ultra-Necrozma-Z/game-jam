@@ -1,6 +1,6 @@
 {
 	"1" : {
-		"text": "Hello Contestent! (click to continue)",
+		"text": "Hello Contestant! (click to continue)",
 
 		"next": "1a",
 	},
@@ -127,10 +127,10 @@
 	"5f": {
 		"text": "stop",
 		"next": "5g",
+	},
 	"5g": {
 		"text": "I wanna go home man",
 		"next": "HAHAHAHAHAHAHAHAHHAHAAAAHAHAHAHAHAHAHHHAHAHIM JUS TH E JOEK TBFDJDHFJJKLBABBBBABAABBTYBYYYYY",
-	},
 	},
 	"6": {
 		"text": "Hey buddy...",

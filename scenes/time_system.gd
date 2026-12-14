@@ -3,6 +3,7 @@ extends Node
 @onready var label_time_show: Label = $labelTimeShow
 @onready var energ: Node2D = $"../energ"
 @onready var ff_effect: AnimatedSprite2D = $"../CanvasModulate/ui/FF effect"
+@onready var cam_enemy_move: Node2D = $"../cam_enemy_move"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,15 +12,13 @@ func _ready() -> void:
 	if Globals.current_hour == 1:
 		entiergametime.start(300)
 	if Globals.current_hour == 2:
+		cam_enemy_move.current_cam_num = 1
 		entiergametime.start(240)
 	if Globals.current_hour == 3:
 		entiergametime.start(180)
 	if Globals.current_hour == 4:
 		entiergametime.start(120)
 	if Globals.current_hour == 5:
-		ff_effect.visible = true
-		Engine.time_scale = 1.2
-		Globals.parry_amount = -3
 		entiergametime.start(60)
 	if Globals.current_hour == 0:
 		entiergametime.start()
@@ -29,6 +28,9 @@ func _process(_delta: float) -> void:
 		return
 	label_time_show.text = "%.1f" % entiergametime.time_left
 	if entiergametime.time_left <= 60:
+		ff_effect.visible = true
+		Engine.time_scale = 1.3
+		Globals.parry_amount = -3
 		Globals.current_hour = 5
 	elif entiergametime.time_left <= 120:
 		Globals.current_hour = 4
