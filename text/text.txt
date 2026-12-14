@@ -21,7 +21,7 @@
 		"next": "1e",
 	},
 	"1e": {
-		"text": "Oh, seems that it in terms of competitors for now, but make sure to wind the generator or say sayonara to those cameras",
+		"text": "Oh, seems that it in terms of competitors for now, but make sure to wind the generator in the generator room behind that brown door or say sayonara to those cameras",
 		"next": "1f",
 	},
 	"1f": {
@@ -45,11 +45,11 @@
 		"next": "2a",
 	},
 	"2a": {
-		"text": "Now you've gotta deal with this skelleton with a trapdoor glued to his head (he's pretty weird)",
+		"text": "Now you've gotta deal with this skelleton with a trapdoor glued to his head",
 		"next": "2b",
 	},
 	"2b": {
-		"text": "Make sure to flash him when his eye is glowing and you should be fine!",
+		"text": "Just make sure to flash him when his eye is glowing and don't flash him when his eyesockets are hollow and you should be fine!",
 		"next": "2c",
 	},
 	"2c": {

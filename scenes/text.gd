@@ -1,10 +1,18 @@
 extends Node
 
+@onready var camera: Sprite2D = $"../CanvasModulate/ui/camera"
+@onready var cameras: Node = $"../cameras"
 @onready var entiergametime: Timer = $"../TIME SYSTEM/entiergametime"
 @onready var text_label: Label = $"../CanvasModulate/ui/Text label"
 @onready var skip: Button = $"../CanvasModulate/ui/skip"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var color_rect: ColorRect = $"../CanvasModulate/ui/ColorRect"
+var t1:bool = false
+var t2:bool = false
+var t3:bool = false
+var t4:bool = false
+var t5:bool = false
+var t6:bool = false
 
 @export_file("*.txt") var jsonsrc
 var scene_script : Dictionary
@@ -54,31 +62,33 @@ func _process(_delta: float) -> void:
 		next()
 	if text_label.visible == true:
 		skip.visible = true
+		cameras.cams = false
+		camera.visible = false
 		get_tree().paused = true
 	elif text_label.visible == false:
 		skip.visible = false
 		get_tree().paused = false
-	if entiergametime.time_left <= 60 and Globals.t6 == false:
+	if entiergametime.time_left <= 60 and t6 == false:
 		animation_player.play("up")
-		Globals.t6 = true
+		t6 = true
 		trigger_dialogue("6")
-	if entiergametime.time_left <= 120 and Globals.t5 == false:
+	if entiergametime.time_left <= 120 and t5 == false:
 		animation_player.play("up")
-		Globals.t5 = true
+		t5 = true
 		trigger_dialogue("5")
-	if entiergametime.time_left <= 180 and Globals.t4 == false:
+	if entiergametime.time_left <= 180 and t4 == false:
 		animation_player.play("up")
-		Globals.t4 = true
+		t4 = true
 		trigger_dialogue("4")
-	if entiergametime.time_left <= 240 and Globals.t3 == false:
+	if entiergametime.time_left <= 240 and t3 == false:
 		animation_player.play("up")
-		Globals.t3 = true
+		t3 = true
 		trigger_dialogue("3")
-	if entiergametime.time_left <= 300 and Globals.t2 == false:
+	if entiergametime.time_left <= 300 and t2 == false:
 		animation_player.play("up")
-		Globals.t2 = true
+		t2 = true
 		trigger_dialogue("2")
-	if entiergametime.time_left <= 360 and Globals.t1 == false and color_rect.color.a == 0:
+	if entiergametime.time_left <= 360 and t1 == false and color_rect.color.a == 0:
 		animation_player.play("up")
-		Globals.t1 = true
+		t1 = true
 		trigger_dialogue("1")

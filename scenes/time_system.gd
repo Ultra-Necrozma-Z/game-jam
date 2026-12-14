@@ -8,7 +8,6 @@ extends Node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	entiergametime.timeout.connect(winner)
-	print(Globals.current_hour)
 	if Globals.current_hour == 1:
 		entiergametime.start(300)
 	if Globals.current_hour == 2:
@@ -39,7 +38,6 @@ func _process(_delta: float) -> void:
 	elif entiergametime.time_left <= 240:
 		Globals.current_hour = 2
 	elif entiergametime.time_left <= 300:
-		print(Globals.current_hour)
 		Globals.current_hour = 1
 	elif entiergametime.time_left <= 360:
 		Globals.current_hour = 0

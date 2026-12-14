@@ -1701,6 +1701,7 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0.23921569)
 
 [node name="ColorRect" type="ColorRect" parent="CanvasModulate/ui" unique_id=618279954]
+visible = false
 z_index = 4096
 offset_right = 1197.0
 offset_bottom = 655.0
@@ -1716,10 +1717,11 @@ autoplay = "default"
 
 [node name="skip" type="Button" parent="CanvasModulate/ui" unique_id=1692676828]
 process_mode = 2
-offset_left = 1008.0
-offset_top = 528.0
-offset_right = 1132.0
-offset_bottom = 554.0
+z_index = 2
+offset_left = 960.0
+offset_top = 448.0
+offset_right = 1084.0
+offset_bottom = 475.0
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_0rmfi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xbak0")
@@ -2109,9 +2111,9 @@ visible = false
 z_index = 1000
 custom_minimum_size = Vector2(1, 1)
 offset_left = 241.0
-offset_top = 472.0
+offset_top = 416.0
 offset_right = 936.0
-offset_bottom = 580.0
+offset_bottom = 524.0
 theme_override_fonts/font = ExtResource("32_o8ni1")
 theme_override_font_sizes/font_size = 32
 text = "YERDA YERDA YER"
