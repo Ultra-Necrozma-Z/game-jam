@@ -12,6 +12,7 @@ func winner_winner():
 	visible = true
 	label.visible = true
 	Globals.winner = true
+	Globals.current_hour = 0
 	audio_stream_player_2d.play()
 
 func _on_button_pressed() -> void:

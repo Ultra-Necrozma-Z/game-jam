@@ -7,6 +7,7 @@ var is_dead:bool = false
 var jumpscared:bool = false
 var current_hour:int = 0
 var parry_amount:int = 0
+signal dookie
 
 func hitstop_short():
 	Engine.time_scale = 0

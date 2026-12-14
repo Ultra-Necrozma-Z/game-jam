@@ -7,14 +7,12 @@ extends Node
 @onready var skip: Button = $"../CanvasModulate/ui/skip"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var color_rect: ColorRect = $"../CanvasModulate/ui/ColorRect"
-var dialogue_triggers = {
-	60:  {"id": "6", "triggered": false},
-	120: {"id": "5", "triggered": false},
-	180: {"id": "4", "triggered": false},
-	240: {"id": "3", "triggered": false},
-	300: {"id": "2", "triggered": false},
-	360: {"id": "1", "triggered": false}
-}
+var t1:bool = false
+var t2:bool = false
+var t3:bool = false
+var t4:bool = false
+var t5:bool = false
+var t6:bool = false
 
 @export_file("*.txt") var jsonsrc
 var scene_script : Dictionary
@@ -25,7 +23,7 @@ var checkpoint:bool = false
 func _ready() -> void:
 	skip.pressed.connect(skipper)
 	get_json("res://text/text.txt")
-
+	Globals.dookie.connect(things)
 
 
 func get_json(src: String):
@@ -60,7 +58,6 @@ func skipper():
 	text_label.visible = false
 
 func _process(_delta: float) -> void:
-	checktimers()
 	if Input.is_action_just_pressed("click") and text_label.visible == true:
 		next()
 	if text_label.visible == true:
@@ -72,24 +69,28 @@ func _process(_delta: float) -> void:
 		skip.visible = false
 		get_tree().paused = false
 
-func checktimers() -> void:
-	if color_rect.color.a != 0:
-		return
-		
-	var time = entiergametime.time_left
-	
-	for threshold in dialogue_triggers:
-		var data = dialogue_triggers[threshold]
-		if time <= threshold and not data.triggered:
-			animation_player.play("up")
-			data.triggered = true
-			trigger_dialogue(data.id)
-			break 
-
-
-func checkpointed(checkpoint_time: float) -> void:
-	for thres in dialogue_triggers:
-		if thres <= checkpoint_time:
-			dialogue_triggers[thres].triggered = false
-		else:
-			dialogue_triggers[thres].triggered = true
+func things():
+	if entiergametime.time_left <= 61 and t6 == false:
+		animation_player.play("up")
+		t6 = true
+		trigger_dialogue("6")
+	elif entiergametime.time_left <= 121 and t5 == false:
+		animation_player.play("up")
+		t5 = true
+		trigger_dialogue("5")
+	elif entiergametime.time_left <= 181 and t4 == false:
+		animation_player.play("up")
+		t4 = true
+		trigger_dialogue("4")
+	elif entiergametime.time_left <= 241 and t3 == false:
+		animation_player.play("up")
+		t3 = true
+		trigger_dialogue("3")
+	elif entiergametime.time_left <= 301 and t2 == false:
+		animation_player.play("up")
+		t2 = true
+		trigger_dialogue("2")
+	elif entiergametime.time_left <= 360 and t1 == false:
+		animation_player.play("up")
+		t1 = true
+		trigger_dialogue("1")

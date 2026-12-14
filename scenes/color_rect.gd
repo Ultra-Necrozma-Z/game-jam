@@ -20,15 +20,15 @@ extends ColorRect
 var called:bool = false
 @onready var toxin_bar: ProgressBar = $"../toxin_bar"
 
+
+
 func _ready() -> void:
 	animation_player.play("fade")
 	Globals.parry_amount = 0
-	Globals.jumpscared = true
+	Globals.jumpscared = false
 	Globals.is_dead = false
-
+	text_label.visible = false
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("PARRY"):
-		Globals.is_dead = true
 	if Globals.is_dead == true:
 		entiergametime.stop()
 		announcer_mesg.visible = false
