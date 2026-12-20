@@ -17,7 +17,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if camera.visible == false and lever.dragging == false:
 		if stage_areas.room == 1:
-			position.x = 565.0
+			position.x = 560.0
 		
 		if pos == 1 and position.x > 450 and stage_areas.room != 1:
 			position.x -= delta * 700
