@@ -13,11 +13,11 @@ extends PointLight2D
 
 
 func _process(_delta: float) -> void:
-	if not cam_button.is_hovered() and !mask_button.is_hovered() and !cameras.cams and !to_office.is_hovered() and !to_gen.is_hovered() and !button.is_hovered() and !to_vent.is_hovered() and !to_office_2.is_hovered() and !tickle_time.is_hovered() and !curtainbut.is_hovered():
-		if Input.is_action_just_pressed("click") and visible == false:
+	if (Globals.right_mouse) or (not cam_button.is_hovered() and !mask_button.is_hovered() and !cameras.cams and !to_office.is_hovered() and !to_gen.is_hovered() and !button.is_hovered() and !to_vent.is_hovered() and !to_office_2.is_hovered() and !tickle_time.is_hovered() and !curtainbut.is_hovered()):
+		if ((Input.is_action_just_pressed("click") and !Globals.right_mouse) or Input.is_action_just_pressed("flash")) and visible == false:
 			collision_shape_2d.disabled = false
 			visible = true
-		elif Input.is_action_just_pressed("click") and visible == true:
+		elif ((Input.is_action_just_pressed("click") and !Globals.right_mouse) or Input.is_action_just_pressed("flash")) and visible == true:
 			visible = false
 			collision_shape_2d.disabled = true
 	position = get_global_mouse_position()

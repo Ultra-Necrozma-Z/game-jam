@@ -37,6 +37,7 @@ func _process(_delta: float) -> void:
 		parry_time.timeout.emit()
 	if Globals.current_hour >= 2 and !started:
 		started = true
+		current_cam_num = 1
 		move_timer.start()
 	if cameras.cams:
 		if current_cam_num == cameras.cam_num and Globals.current_hour >= 2:

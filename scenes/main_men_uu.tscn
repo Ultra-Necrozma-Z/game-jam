@@ -241,9 +241,9 @@ text = "    SETTINGS"
 [node name="Label2" type="Label" parent="Panel" unique_id=1756066218]
 layout_mode = 0
 offset_left = 115.0
-offset_top = 83.0
+offset_top = 84.0
 offset_right = 291.0
-offset_bottom = 104.0
+offset_bottom = 105.0
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
@@ -252,9 +252,9 @@ text = "                FULLSCREEN "
 [node name="Label3" type="Label" parent="Panel" unique_id=1299950760]
 layout_mode = 0
 offset_left = 114.0
-offset_top = 141.0
+offset_top = 130.0
 offset_right = 291.0
-offset_bottom = 162.0
+offset_bottom = 151.0
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
@@ -263,9 +263,9 @@ text = "dISAble mask button"
 [node name="Label4" type="Label" parent="Panel" unique_id=935165243]
 layout_mode = 0
 offset_left = 115.0
-offset_top = 197.0
+offset_top = 178.0
 offset_right = 292.0
-offset_bottom = 218.0
+offset_bottom = 199.0
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
@@ -274,55 +274,74 @@ text = "Disable  cam  button"
 [node name="Label5" type="Label" parent="Panel" unique_id=2077705256]
 layout_mode = 0
 offset_left = 115.0
-offset_top = 253.0
+offset_top = 226.0
 offset_right = 293.0
-offset_bottom = 274.0
+offset_bottom = 247.0
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
 text = "Disable  custom cursor"
 
+[node name="Label6" type="Label" parent="Panel" unique_id=1453569948]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 274.0
+offset_right = 293.0
+offset_bottom = 295.0
+theme_override_fonts/font = ExtResource("3_uytuj")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
+text = "Right click  flash"
+
 [node name="CheckBox" type="CheckBox" parent="Panel" unique_id=799912786]
 layout_mode = 0
 offset_left = 21.0
-offset_top = 59.0
+offset_top = 56.0
 offset_right = 45.0
-offset_bottom = 83.0
+offset_bottom = 80.0
 scale = Vector2(3, 3)
 
 [node name="CheckBox2" type="CheckBox" parent="Panel" unique_id=2025581921]
 layout_mode = 0
 offset_left = 21.0
-offset_top = 171.0
+offset_top = 152.0
 offset_right = 45.0
-offset_bottom = 195.0
+offset_bottom = 176.0
 scale = Vector2(3, 3)
 
 [node name="CheckBox3" type="CheckBox" parent="Panel" unique_id=1141966791]
 layout_mode = 0
 offset_left = 21.0
-offset_top = 115.0
+offset_top = 104.0
 offset_right = 45.0
-offset_bottom = 139.0
+offset_bottom = 128.0
 scale = Vector2(3, 3)
 
 [node name="CheckBox4" type="CheckBox" parent="Panel" unique_id=1136650292]
 layout_mode = 0
 offset_left = 21.0
-offset_top = 226.0
+offset_top = 199.0
 offset_right = 45.0
-offset_bottom = 250.0
+offset_bottom = 223.0
+scale = Vector2(3, 3)
+
+[node name="CheckBox5" type="CheckBox" parent="Panel" unique_id=266536223]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 247.0
+offset_right = 45.0
+offset_bottom = 271.0
 scale = Vector2(3, 3)
 
 [node name="exitsettings" type="Button" parent="Panel" unique_id=1634907154]
 layout_mode = 0
 offset_left = 96.0
-offset_top = 291.0
-offset_right = 237.0
-offset_bottom = 330.0
+offset_top = 312.0
+offset_right = 229.76923
+offset_bottom = 333.0
 theme_override_colors/font_pressed_color = Color(0, 0, 1, 1)
 theme_override_fonts/font = ExtResource("3_uytuj")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wxefu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
@@ -342,8 +361,9 @@ stream = ExtResource("7_f7l3v")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2035000846]
 modulate = Color(1, 1, 1, 0)
+offset_top = 7.0
 offset_right = 1165.0
-offset_bottom = 667.0
+offset_bottom = 674.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
@@ -355,4 +375,5 @@ libraries/ = SubResource("AnimationLibrary_ak3fh")
 [connection signal="toggled" from="Panel/CheckBox2" to="Panel" method="_on_check_box_2_toggled"]
 [connection signal="toggled" from="Panel/CheckBox3" to="Panel" method="_on_check_box_3_toggled"]
 [connection signal="toggled" from="Panel/CheckBox4" to="Panel" method="_on_check_box_4_toggled"]
+[connection signal="toggled" from="Panel/CheckBox5" to="Panel" method="_on_check_box_5_toggled"]
 [connection signal="pressed" from="Panel/exitsettings" to="." method="_on_exitsettings_pressed"]

@@ -7,6 +7,7 @@ var is_dead:bool = false
 var jumpscared:bool = false
 var current_hour:int = 0
 var parry_amount:int = 0
+var right_mouse:bool = false
 signal dookie
 
 func hitstop_short():

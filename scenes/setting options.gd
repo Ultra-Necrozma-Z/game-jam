@@ -31,3 +31,10 @@ func _on_check_box_4_toggled(toggled_on: bool) -> void:
 		Input.set_custom_mouse_cursor(null)
 	else:
 		Input.set_custom_mouse_cursor(PIXIL_FRAME_0__7_)
+
+
+func _on_check_box_5_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Globals.right_mouse = true
+	else:
+		Globals.right_mouse = false

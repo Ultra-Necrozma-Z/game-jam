@@ -1765,7 +1765,6 @@ scale = Vector2(3.6, 3.6)
 texture = ExtResource("15_0rmfi")
 
 [node name="camera" type="Sprite2D" parent="CanvasModulate/ui" unique_id=472365692]
-visible = false
 z_index = 2
 position = Vector2(575.99994, 323.65317)
 scale = Vector2(3.6, 3.6)
@@ -1818,12 +1817,11 @@ position = Vector2(115.2778, -72.68143)
 texture = ExtResource("16_h3rex")
 
 [node name="finded" type="Button" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=492432188]
-modulate = Color(0, 0, 1, 0)
 z_index = 2
-offset_left = -7.2222137
-offset_top = -12.403652
-offset_right = 24.166687
-offset_bottom = 23.36784
+offset_left = -6.9444275
+offset_top = -29.625881
+offset_right = 39.444458
+offset_bottom = 23.23993
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasModulate/ui/camera" unique_id=1840053530]
@@ -2287,7 +2285,7 @@ stream = ExtResource("44_n8ral")
 script = ExtResource("15_ir15t")
 
 [node name="move_timer" type="Timer" parent="cam_enemy_move" unique_id=1892713737]
-wait_time = 6.0
+wait_time = 6.5
 one_shot = true
 
 [node name="cd" type="Timer" parent="cam_enemy_move" unique_id=574375350]
@@ -2306,11 +2304,11 @@ stream = ExtResource("44_n8ral")
 script = ExtResource("16_ca42v")
 
 [node name="move_timer" type="Timer" parent="cam_enemy_find" unique_id=921591163]
-wait_time = 3.0
+wait_time = 4.0
 one_shot = true
 
 [node name="hide2seek" type="Timer" parent="cam_enemy_find" unique_id=1062578332]
-wait_time = 5.0
+wait_time = 5.5
 one_shot = true
 
 [node name="cd" type="Timer" parent="cam_enemy_find" unique_id=83584998]

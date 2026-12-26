@@ -73,13 +73,13 @@ func _process(_delta: float) -> void:
 			sprite_cam_3.visible = false
 			sprite_cam_4.visible = false
 		if current_cam == 3 and cameras.cam_num == 3:
-			finded.global_position = sprite_cam_3.global_position + Vector2(-77, -60)
+			finded.global_position = sprite_cam_3.global_position + Vector2(-77, -60) 
 			sprite_cam_1.visible = false
 			sprite_cam_2.visible = false
 			sprite_cam_3.visible = true
 			sprite_cam_4.visible = false
 		if current_cam == 4 and cameras.cam_num == 4:
-			finded.global_position = sprite_cam_4.global_position + Vector2(-77, -60)
+			finded.global_position = sprite_cam_4.global_position + Vector2(-77, -60) 
 			sprite_cam_1.visible = false
 			sprite_cam_2.visible = false
 			sprite_cam_3.visible = false
@@ -99,15 +99,14 @@ func find_me():
 			var audio_choice = randi_range(1,3)
 			if audio_choice == 1:
 				girl_1.play()
-			if audio_choice == 2:
+			elif audio_choice == 2:
 				girl_2.play()
-			if audio_choice == 3:
+			elif audio_choice == 3:
 				girl_3.play()
 			current_cam = randi_range(1, 4)
 			hide2seek.start()
 			happy = false
 			await hide2seek.timeout
-			print(happy)
 			if !killed:
 				move_timer.start()
 		else:
