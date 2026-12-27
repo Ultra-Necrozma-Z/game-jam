@@ -6,6 +6,8 @@ extends Node2D
 @onready var eng_sap: Timer = $eng_sap
 @onready var cameras: Node = $"../cameras"
 @onready var camera: Sprite2D = $"../CanvasModulate/ui/camera"
+@onready var woag: AudioStreamPlayer2D = $woag
+@onready var dpown: AudioStreamPlayer2D = $dpown
 
 var energy:int = 100
 var powerout:bool = false
@@ -19,9 +21,11 @@ func _process(_delta: float) -> void:
 	if !powerout:
 		if energy == 0:
 			canvas_modulate.color = Color("131313ff")
-			no_power()
+			if powerout == false:
+				no_power()
 		if lever.power:
 			lever.power = false
+			woag.play()
 			energy += 5
 			energy_bar.value += 5
 		if energy > 100:
@@ -36,5 +40,5 @@ func sappin():
 		energy_bar.value -= 10
 		eng_sap.start()
 func no_power():
-	print("h")
+	dpown.play()
 	powerout = true

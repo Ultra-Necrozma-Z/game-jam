@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnaduw6xdyqbp"
+path="res://.godot/imported/floraphonic-wind-up-crank-1-186894.mp3-a2811f08b970b205c7ab8708623fc039.mp3str"
+
+[deps]
+
+source_file="res://images/gen room/floraphonic-wind-up-crank-1-186894.mp3"
+dest_files=["res://.godot/imported/floraphonic-wind-up-crank-1-186894.mp3-a2811f08b970b205c7ab8708623fc039.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

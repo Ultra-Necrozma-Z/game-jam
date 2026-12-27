@@ -13,9 +13,14 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_gee14"]
 [ext_resource type="Script" uid="uid://bap4lxtbyhj5q" path="res://scripts/point_light_2d.gd" id="5_vtaks"]
 [ext_resource type="Script" uid="uid://c1sxrhjesougm" path="res://scripts/trap_door.gd" id="6_kvpfn"]
+[ext_resource type="AudioStream" uid="uid://dfhckmvjjuo7e" path="res://images/cams/stevemotion-camera-click-569825.mp3" id="6_weeiq"]
+[ext_resource type="AudioStream" uid="uid://bx2gcanbdw0lt" path="res://images/freesound-community-quick-zip-37466_wqRrn6yg.mp3" id="7_mmvbu"]
+[ext_resource type="AudioStream" uid="uid://bssu8ju5vuuw6" path="res://images/cams/zenosounds-ui-error-gentle-v01-654986.mp3" id="7_uxocx"]
+[ext_resource type="AudioStream" uid="uid://c7hrlj4mntyoy" path="res://images/cams/Reversed_Audio_2026-12-27_07-53-35.wav" id="8_o8oq8"]
 [ext_resource type="Texture2D" uid="uid://bk7m0r1l0troi" path="res://images/gen room/gen lever.png" id="9_pl11u"]
 [ext_resource type="Texture2D" uid="uid://cu5ooi5bp1g5d" path="res://images/main menu/ff.png" id="11_nepv3"]
 [ext_resource type="Texture2D" uid="uid://ddsiobacvfwak" path="res://images/cams/cam 2.png" id="11_sgl2t"]
+[ext_resource type="AudioStream" uid="uid://d06kjjyyy3wgq" path="res://images/cams/Reversed_Audio_2026-12-27_07-53-08.wav" id="11_sxt1d"]
 [ext_resource type="Texture2D" uid="uid://bunsrbdf8ykii" path="res://images/cams/cam 3.png" id="12_qouja"]
 [ext_resource type="Texture2D" uid="uid://cs66luq2ylr3n" path="res://images/characters/ghost_girl/cam girl (1).png" id="13_0sl42"]
 [ext_resource type="Script" uid="uid://stwvl62x7txf" path="res://scenes/color_rect.gd" id="13_bt5mj"]
@@ -39,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://boluvxu8ijp2r" path="res://images/characters/skeledoor/trapdoor_sprites.png" id="17_qouja"]
 [ext_resource type="Script" uid="uid://dx2ibis8csgud" path="res://scripts/energ.gd" id="17_rysoc"]
 [ext_resource type="Texture2D" uid="uid://d4i65csaqdwrv" path="res://images/characters/pirate/WALK THE PLANK YE LANDLUBBER.png" id="18_gxtfn"]
+[ext_resource type="AudioStream" uid="uid://dnaduw6xdyqbp" path="res://images/gen room/floraphonic-wind-up-crank-1-186894.mp3" id="18_sxt1d"]
 [ext_resource type="Script" uid="uid://linha6po25eu" path="res://scripts/tv_enemy.gd" id="19_264po"]
 [ext_resource type="Texture2D" uid="uid://bjny1bsh4aujy" path="res://images/characters/ghost_girl/cam girl (3).png" id="21_7ixpq"]
 [ext_resource type="FontFile" uid="uid://bbbaia1epv3ew" path="res://images/ARCADECLASSIC.TTF" id="21_fedci"]
@@ -49,6 +55,7 @@
 [ext_resource type="AudioStream" uid="uid://lr6fo24m6rv" path="res://sounds/ghost_girl_sfx/gurlaugh1.mp3" id="25_sgl2t"]
 [ext_resource type="AudioStream" uid="uid://qorcvbn6gdqs" path="res://sounds/ghost_girl_sfx/gurlaugh2.mp3" id="26_qouja"]
 [ext_resource type="AudioStream" uid="uid://cpkyw0xrxwupy" path="res://sounds/ghost_girl_sfx/gurlaugh3.mp3" id="27_wljb1"]
+[ext_resource type="AudioStream" uid="uid://dmet3t3o1ijxe" path="res://images/cams/kauasilbershlachparodes-shutter-click-2-494026.mp3" id="29_l6q63"]
 [ext_resource type="Texture2D" uid="uid://ctkfbelhh6ij8" path="res://images/main menu/cracked.png" id="30_66xif"]
 [ext_resource type="AudioStream" uid="uid://j777hu6ej0wq" path="res://freesound_community-glass-shatter-3-100155.mp3" id="31_bnuda"]
 [ext_resource type="Texture2D" uid="uid://cgl12jhk4cybs" path="res://images/characters/spider/pixilart-sprite (25).png" id="31_m4url"]
@@ -61,8 +68,11 @@
 [ext_resource type="AudioStream" uid="uid://d4jp2gxgwn4hf" path="res://sounds/vent/vent-thump_.mp3" id="36_oaba0"]
 [ext_resource type="AudioStream" uid="uid://cet28xsmopv4f" path="res://pizza-tower-parry_sTgBYxH.mp3" id="44_n8ral"]
 [ext_resource type="AudioStream" uid="uid://c1bsgjte6sjfp" path="res://sounds/pirate/guywiththegoodsounds-pirate-yelling-463679_pDL7Sg3j.mp3" id="46_fedci"]
+[ext_resource type="AudioStream" uid="uid://btr4q5lq6phjt" path="res://sounds/BALL/dragon-studio-creature-growl-339734_31GK56VW.mp3" id="53_3x28f"]
+[ext_resource type="AudioStream" uid="uid://ct0fb83mi0gnx" path="res://sounds/BALL/dragon-studio-creature-growl-339734_105PjZpy.mp3" id="54_l6q63"]
 [ext_resource type="AudioStream" uid="uid://fv3ontyy0oen" path="res://sounds/pirate/guywiththegoodsounds-pirate-yelling-463679-zgurrlc8_YJp7Sdn1.mp3" id="55_bk1p3"]
 [ext_resource type="AudioStream" uid="uid://ccp6sath3ch3u" path="res://sounds/pirate/yourugor-tv-static-noise-291374.mp3" id="57_bk1p3"]
+[ext_resource type="AudioStream" uid="uid://dex1tndd5chlc" path="res://scenes/bot-power-down.wav" id="67_2iuns"]
 
 [sub_resource type="Animation" id="Animation_nepv3"]
 length = 0.001
@@ -1553,8 +1563,34 @@ theme_override_font_sizes/font_size = 64
 [node name="cameras" type="Node" parent="." unique_id=366179356]
 script = ExtResource("1_p57ef")
 
+[node name="ma" type="AudioStreamPlayer2D" parent="cameras" unique_id=867905062]
+stream = ExtResource("6_weeiq")
+volume_db = -5.0
+max_distance = 9.223372e+18
+
+[node name="err" type="AudioStreamPlayer2D" parent="cameras" unique_id=1469346538]
+stream = ExtResource("7_uxocx")
+max_distance = 9.223372e+18
+
+[node name="waht" type="AudioStreamPlayer2D" parent="cameras" unique_id=286274313]
+stream = ExtResource("8_o8oq8")
+volume_db = -5.0
+max_distance = 9.223372e+18
+
 [node name="mask_logic" type="Node" parent="." unique_id=954023523]
 script = ExtResource("2_ssvqc")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="mask_logic" unique_id=639306975]
+stream = ExtResource("7_mmvbu")
+max_distance = 9.223372e+18
+
+[node name="err" type="AudioStreamPlayer2D" parent="mask_logic" unique_id=1415688503]
+stream = ExtResource("7_uxocx")
+max_distance = 9.223372e+18
+
+[node name="waht" type="AudioStreamPlayer2D" parent="mask_logic" unique_id=1058520054]
+stream = ExtResource("11_sxt1d")
+max_distance = 9.223372e+18
 
 [node name="la curtains" type="Node" parent="." unique_id=1012935974]
 script = ExtResource("3_5newe")
@@ -1760,6 +1796,7 @@ libraries/ = SubResource("AnimationLibrary_1kice")
 
 [node name="masked" type="Sprite2D" parent="CanvasModulate/ui" unique_id=385510874]
 visible = false
+z_index = 4096
 position = Vector2(574.49994, 326)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("15_0rmfi")
@@ -1914,6 +1951,11 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_bk1p3")
 theme_override_styles/hover = SubResource("StyleBoxFlat_n8ral")
 text = "4"
 metadata/_edit_use_anchors_ = true
+
+[node name="camchagne" type="AudioStreamPlayer2D" parent="CanvasModulate/ui/camera" unique_id=490099970]
+stream = ExtResource("29_l6q63")
+volume_db = -5.0
+max_distance = 9.223372e+18
 
 [node name="cam_button" type="Button" parent="CanvasModulate/ui" unique_id=855912266]
 visible = false
@@ -2239,6 +2281,7 @@ max_distance = 1e+16
 
 [node name="OH" type="AudioStreamPlayer2D" parent="trap_door_enemy" unique_id=793631372]
 stream = ExtResource("44_n8ral")
+max_distance = 9.223372e+18
 
 [node name="vent_munster" type="Node2D" parent="." unique_id=1285336518]
 script = ExtResource("16_1kice")
@@ -2291,6 +2334,7 @@ max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="vent_munster" unique_id=1155617321]
 stream = ExtResource("44_n8ral")
+max_distance = 9.223372e+18
 
 [node name="cam_enemy_move" type="Node2D" parent="." unique_id=1948318842]
 script = ExtResource("15_ir15t")
@@ -2311,6 +2355,14 @@ libraries/ = SubResource("AnimationLibrary_2gnni")
 [node name="OH" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=526061814]
 stream = ExtResource("44_n8ral")
 
+[node name="moevesou" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=56751520]
+stream = ExtResource("53_3x28f")
+volume_db = 15.0
+
+[node name="moevesou2" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=1587081982]
+stream = ExtResource("54_l6q63")
+volume_db = 15.0
+
 [node name="cam_enemy_find" type="Node2D" parent="." unique_id=1485564684]
 script = ExtResource("16_ca42v")
 
@@ -2319,7 +2371,7 @@ wait_time = 4.0
 one_shot = true
 
 [node name="hide2seek" type="Timer" parent="cam_enemy_find" unique_id=1062578332]
-wait_time = 5.5
+wait_time = 5.0
 one_shot = true
 
 [node name="cd" type="Timer" parent="cam_enemy_find" unique_id=83584998]
@@ -2334,27 +2386,42 @@ libraries/ = SubResource("AnimationLibrary_qnb83")
 [node name="girl1" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=725274051]
 position = Vector2(588, 620)
 stream = ExtResource("25_sgl2t")
-max_distance = 4096.0
+max_distance = 9.223372e+18
 
 [node name="girl2" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=317107901]
 position = Vector2(588, 620)
 stream = ExtResource("26_qouja")
-max_distance = 4096.0
+max_distance = 9.223372e+18
 
 [node name="girl3" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=494874303]
 position = Vector2(588, 621)
 stream = ExtResource("27_wljb1")
-max_distance = 4096.0
+max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=766630451]
 stream = ExtResource("44_n8ral")
+max_distance = 9.223372e+18
 
 [node name="energ" type="Node2D" parent="." unique_id=323518147]
 script = ExtResource("17_rysoc")
 
+[node name="woag" type="AudioStreamPlayer2D" parent="energ" unique_id=1902228390]
+position = Vector2(790.00006, 971.00006)
+rotation = -1.0471976
+stream = ExtResource("18_sxt1d")
+volume_db = -20.0
+max_distance = 9.223372e+18
+
 [node name="eng_sap" type="Timer" parent="energ" unique_id=1307400704]
 wait_time = 3.0
 one_shot = true
+
+[node name="dpown" type="AudioStreamPlayer2D" parent="energ" unique_id=205744374]
+position = Vector2(790.00006, 971.00006)
+rotation = -1.0471976
+stream = ExtResource("67_2iuns")
+volume_db = -20.0
+max_distance = 9.223372e+18
 
 [node name="Tv_enemy" type="Node2D" parent="." unique_id=1146853568]
 script = ExtResource("19_264po")
@@ -2392,10 +2459,12 @@ libraries/ = SubResource("AnimationLibrary_0rmfi")
 
 [node name="yarg" type="AudioStreamPlayer2D" parent="Tv_enemy" unique_id=656738056]
 stream = ExtResource("55_bk1p3")
+volume_db = -10.0
 max_distance = 9.223372e+18
 
 [node name="har har" type="AudioStreamPlayer2D" parent="Tv_enemy" unique_id=430312498]
 stream = ExtResource("46_fedci")
+volume_db = -10.0
 max_distance = 9.223372e+18
 
 [node name="static_justromanticthewaythingsused to beeeeee" type="AudioStreamPlayer2D" parent="Tv_enemy" unique_id=42378272]
@@ -2404,6 +2473,7 @@ max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="Tv_enemy" unique_id=475063376]
 stream = ExtResource("44_n8ral")
+max_distance = 9.223372e+18
 
 [node name="curtain_caller" type="Node2D" parent="." unique_id=1330254144]
 position = Vector2(-1, 0)
@@ -2428,6 +2498,7 @@ one_shot = true
 
 [node name="OH" type="AudioStreamPlayer2D" parent="curtain_caller" unique_id=1622818563]
 stream = ExtResource("44_n8ral")
+max_distance = 10.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2027737315]
 z_index = -4096

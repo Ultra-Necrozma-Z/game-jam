@@ -97,13 +97,16 @@ func find_me():
 		var move_chance = randi_range(1, 3)
 		if move_chance == 1:
 			var audio_choice = randi_range(1,3)
+			current_cam = randi_range(1, 4)
 			if audio_choice == 1:
 				girl_1.play()
+				await girl_1.finished
 			elif audio_choice == 2:
 				girl_2.play()
+				await girl_2.finished
 			elif audio_choice == 3:
 				girl_3.play()
-			current_cam = randi_range(1, 4)
+				await girl_3.finished
 			hide2seek.start()
 			happy = false
 			await hide2seek.timeout

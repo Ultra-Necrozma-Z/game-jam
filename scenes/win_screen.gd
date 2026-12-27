@@ -14,6 +14,10 @@ extends ColorRect
 func _ready() -> void:
 	entiergametime.timeout.connect(winner_winner)
 
+func _physics_process(_delta: float) -> void:
+	if visible:
+		cam_button.visible = false
+		mask_button.visible = false
 func winner_winner():
 	Globals.jumpscared = true
 	label_2.text = "Deaths: %s" % Globals.deaths

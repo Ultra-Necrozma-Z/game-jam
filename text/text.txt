@@ -73,14 +73,18 @@
 		"next": "3d",
 	},
 	"3d": {
-		"text": "I'll be back in an hour!",
+		"text": "Oh, and when it growls it means that its moved cameras so keep that in mind...",
 		"next": "3e",
 	},
 	"3e": {
-		"text": "stop",
+		"text": "I'll be back in an hour!",
 		"next": "3f",
 	},
 	"3f": {
+		"text": "stop",
+		"next": "3g",
+	},
+	"3g": {
 		"text": "oh no my table",
 		"next": "its broken",
 	},

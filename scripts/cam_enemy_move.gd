@@ -16,6 +16,9 @@ var current_cam_num:int = 0
 @onready var death_anim: AnimationPlayer = $death_anim
 @onready var ball: AnimatedSprite2D = $"../CanvasModulate/ui/jumpscares/ball"
 @onready var oh: AudioStreamPlayer2D = $OH
+@onready var moevesou: AudioStreamPlayer2D = $moevesou
+@onready var moevesou_2: AudioStreamPlayer2D = $moevesou2
+
 var started:bool = false
 
 func _ready() -> void:
@@ -73,9 +76,14 @@ func _process(_delta: float) -> void:
 func move_it():
 	if !killed or Globals.is_dead:
 		if Globals.current_hour >= 0:
+			var mus = randi_range(1,2)
 			var move_chance = randi_range(1, 2)
 			if move_chance == 1:
-				print("chungus")
+				if current_cam_num != 4:
+					if mus == 1:
+						moevesou.play()
+					if mus == 2:
+						moevesou_2.play()
 				if current_cam_num < 5:
 					current_cam_num += 1
 					move_timer.start()

@@ -6,7 +6,7 @@ extends Node2D
 @onready var la_curtains: Node = $"../la curtains"
 @onready var grace: Timer = $grace
 @onready var oh: AudioStreamPlayer2D = $OH
-#oh nah aint no way this nigga dont even got a parry 
+#oh nah aint no way this nigga dont even got a parry i am NOT finishing this man :laughing:
 var killed:bool = false
 var choose_your_door:bool = false
 
