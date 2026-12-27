@@ -12,16 +12,16 @@ extends Node2D
 @onready var sprite_2d_2: Sprite2D = $Sprite2D2
 
 
-func _process(_delta: float) -> void:
-	if Globals.winner:
-		sprite_2d.visible = true
-		if Globals.deaths == 0:
-			sprite_2d_2.visible = true
+
 func _ready() -> void:
 	animation_player.play_backwards("fade")
 	startup.pressed.connect(turn_on)
 	startgame.pressed.connect(intothethickofit)
 	settings.pressed.connect(showsettings)
+	if Globals.winner:
+		sprite_2d.visible = true
+		if Globals.deaths == 0:
+			sprite_2d_2.visible = true
 
 func turn_on():
 	startup.visible = false
