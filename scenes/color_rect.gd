@@ -38,7 +38,7 @@ func _physics_process(_delta: float) -> void:
 
 func appear() -> void:
 	called = true
-	Globals.death += 1
+	Globals.deaths += 1
 	toxin_bar.visible = false
 	camera.visible = false
 	cameras.cams = false
