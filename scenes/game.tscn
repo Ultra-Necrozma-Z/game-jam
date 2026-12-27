@@ -1817,6 +1817,7 @@ position = Vector2(115.2778, -72.68143)
 texture = ExtResource("16_h3rex")
 
 [node name="finded" type="Button" parent="CanvasModulate/ui/camera/hide_sprite_enemy" unique_id=492432188]
+modulate = Color(1, 1, 1, 0)
 z_index = 2
 offset_left = -6.9444275
 offset_top = -29.625881
@@ -2146,10 +2147,20 @@ max_distance = 9.223372e+18
 [node name="Button" type="Button" parent="CanvasModulate/ui/win screen" unique_id=1510052871]
 layout_mode = 0
 offset_left = 360.0
-offset_top = 400.0
+offset_top = 512.0
 offset_right = 757.0
-offset_bottom = 488.0
+offset_bottom = 600.0
 text = "back to main menu"
+
+[node name="Label2" type="Label" parent="CanvasModulate/ui/win screen" unique_id=145636817]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 429.0
+offset_right = 155.0
+offset_bottom = 478.0
+theme_override_font_sizes/font_size = 16
+text = "YOU WIN!!!!!!
+NOW YOURE RICH"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasModulate" unique_id=546946496]
 libraries/ = SubResource("AnimationLibrary_7gkqi")
@@ -2417,6 +2428,15 @@ one_shot = true
 
 [node name="OH" type="AudioStreamPlayer2D" parent="curtain_caller" unique_id=1622818563]
 stream = ExtResource("44_n8ral")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2027737315]
+z_index = -4096
+offset_left = -7800.0
+offset_top = -4354.0
+offset_right = 10563.0
+offset_bottom = 13903.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="stage_areas/to gen" to="stage_areas" method="_on_to_gen_pressed"]
 [connection signal="pressed" from="stage_areas/to office" to="stage_areas" method="_on_to_office_pressed"]

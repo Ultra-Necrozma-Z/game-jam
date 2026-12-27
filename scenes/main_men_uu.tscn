@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://7blg4n8xm2r6" path="res://images/main menu/im so lonely mark.png" id="1_xfm72"]
 [ext_resource type="FontFile" uid="uid://bbbaia1epv3ew" path="res://images/ARCADECLASSIC.TTF" id="3_uytuj"]
 [ext_resource type="Script" uid="uid://cb5aobqwcg5l7" path="res://scenes/setting options.gd" id="3_wxefu"]
+[ext_resource type="FontFile" uid="uid://ceuoxbnbjb8lm" path="res://images/Minecraft.ttf" id="5_f7l3v"]
 [ext_resource type="Texture2D" uid="uid://3ufe6oaf8rx4" path="res://pixil-frame-1 (1).png" id="5_wkm48"]
 [ext_resource type="AudioStream" uid="uid://ccp6sath3ch3u" path="res://sounds/pirate/yourugor-tv-static-noise-291374.mp3" id="6_u03ot"]
 [ext_resource type="AudioStream" uid="uid://urv351hity8u" path="res://Menu Theme (1).wav" id="7_f7l3v"]
@@ -161,6 +162,43 @@ _data = {
 &"fade": SubResource("Animation_f7l3v")
 }
 
+[sub_resource type="Animation" id="Animation_ak3fh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/Label7:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vqb7x"]
+resource_name = "f"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/Label7:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8f2t6"]
+_data = {
+&"RESET": SubResource("Animation_ak3fh"),
+&"f": SubResource("Animation_vqb7x")
+}
+
 [node name="main menUU" type="Node2D" unique_id=1661588489]
 script = ExtResource("1_cx8na")
 
@@ -170,13 +208,6 @@ scale = Vector2(3.3, 3.3)
 sprite_frames = SubResource("SpriteFrames_x7nd1")
 animation = &"lets-a-go"
 autoplay = "default"
-
-[node name="startup" type="Button" parent="." unique_id=1494787652]
-modulate = Color(1, 1, 1, 0)
-offset_left = -185.0
-offset_top = -197.0
-offset_right = 1284.0
-offset_bottom = 731.0
 
 [node name="startgame" type="Button" parent="." unique_id=644836247]
 visible = false
@@ -225,7 +256,7 @@ visible = false
 offset_left = 402.0
 offset_top = 111.0
 offset_right = 744.0
-offset_bottom = 453.0
+offset_bottom = 504.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_wkm48")
 script = ExtResource("3_wxefu")
 
@@ -333,12 +364,26 @@ offset_right = 45.0
 offset_bottom = 271.0
 scale = Vector2(3, 3)
 
+[node name="exitsettings2" type="Button" parent="Panel" unique_id=383310624]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 312.0
+offset_right = 293.0
+offset_bottom = 333.0
+theme_override_colors/font_pressed_color = Color(0, 0, 1, 1)
+theme_override_fonts/font = ExtResource("3_uytuj")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_wxefu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
+text = "Reset save data"
+
 [node name="exitsettings" type="Button" parent="Panel" unique_id=1634907154]
 layout_mode = 0
 offset_left = 96.0
-offset_top = 312.0
+offset_top = 350.0
 offset_right = 229.76923
-offset_bottom = 333.0
+offset_bottom = 381.0
 theme_override_colors/font_pressed_color = Color(0, 0, 1, 1)
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
@@ -347,9 +392,29 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
 text = "EXIT"
 
+[node name="Label7" type="Label" parent="Panel" unique_id=1822327092]
+visible = false
+layout_mode = 0
+offset_left = 593.0
+offset_top = -104.0
+offset_right = 901.0
+offset_bottom = -72.0
+theme_override_fonts/font = ExtResource("5_f7l3v")
+theme_override_font_sizes/font_size = 16
+text = "RESET COMPLETE!"
+
+[node name="Timer" type="Timer" parent="Panel" unique_id=629175541]
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775005916]
 visible = false
-position = Vector2(575, 562)
+position = Vector2(471, 562)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("5_wkm48")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2144197664]
+visible = false
+modulate = Color(1, 0, 0, 1)
+position = Vector2(671, 562)
 scale = Vector2(3.3, 3.3)
 texture = ExtResource("5_wkm48")
 
@@ -370,10 +435,21 @@ color = Color(0, 0, 0, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2140331498]
 libraries/ = SubResource("AnimationLibrary_ak3fh")
 
+[node name="startup" type="Button" parent="." unique_id=1494787652]
+modulate = Color(1, 1, 1, 0)
+offset_left = -185.0
+offset_top = -197.0
+offset_right = 1284.0
+offset_bottom = 731.0
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1542253371]
+libraries/ = SubResource("AnimationLibrary_8f2t6")
+
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="toggled" from="Panel/CheckBox" to="Panel" method="_on_check_box_toggled"]
 [connection signal="toggled" from="Panel/CheckBox2" to="Panel" method="_on_check_box_2_toggled"]
 [connection signal="toggled" from="Panel/CheckBox3" to="Panel" method="_on_check_box_3_toggled"]
 [connection signal="toggled" from="Panel/CheckBox4" to="Panel" method="_on_check_box_4_toggled"]
 [connection signal="toggled" from="Panel/CheckBox5" to="Panel" method="_on_check_box_5_toggled"]
+[connection signal="pressed" from="Panel/exitsettings2" to="Panel" method="_on_exitsettings_2_pressed"]
 [connection signal="pressed" from="Panel/exitsettings" to="." method="_on_exitsettings_pressed"]

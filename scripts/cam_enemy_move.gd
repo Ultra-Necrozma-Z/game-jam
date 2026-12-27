@@ -24,6 +24,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if !killed and current_cam_num == 5:
+		ded()
 	if !parry.parryin.is_stopped() and !parry_time.is_stopped():
 		oh.play()
 		ball.animation = "parr"
@@ -42,7 +44,6 @@ func _process(_delta: float) -> void:
 	if cameras.cams:
 		if current_cam_num == cameras.cam_num and Globals.current_hour >= 2:
 			move_timer.start()
-
 		if current_cam_num !=  cameras.cam_num:
 			sprite_cam_1.visible = false
 			sprite_cam_2.visible = false
@@ -79,8 +80,6 @@ func move_it():
 					current_cam_num += 1
 					move_timer.start()
 					
-				else:
-					ded()
 			else:
 				move_timer.start()
 

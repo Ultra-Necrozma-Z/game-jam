@@ -74,23 +74,23 @@ func things():
 		animation_player.play("up")
 		t6 = true
 		trigger_dialogue("6")
-	elif entiergametime.time_left <= 121 and t5 == false:
+	elif entiergametime.time_left <= 121 and t5 == false and entiergametime.time_left > 61:
 		animation_player.play("up")
 		t5 = true
 		trigger_dialogue("5")
-	elif entiergametime.time_left <= 181 and t4 == false:
+	elif entiergametime.time_left <= 181 and t4 == false and entiergametime.time_left > 121:
 		animation_player.play("up")
 		t4 = true
 		trigger_dialogue("4")
-	elif entiergametime.time_left <= 241 and t3 == false:
+	elif entiergametime.time_left <= 241 and t3 == false and entiergametime.time_left > 181:
 		animation_player.play("up")
 		t3 = true
 		trigger_dialogue("3")
-	elif entiergametime.time_left <= 301 and t2 == false:
+	elif entiergametime.time_left <= 301 and t2 == false and entiergametime.time_left > 241:
 		animation_player.play("up")
 		t2 = true
 		trigger_dialogue("2")
-	elif entiergametime.time_left <= 360 and t1 == false:
+	elif entiergametime.time_left <= 360 and t1 == false and entiergametime.time_left > 301:
 		animation_player.play("up")
 		t1 = true
 		trigger_dialogue("1")

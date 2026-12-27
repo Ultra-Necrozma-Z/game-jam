@@ -3,6 +3,9 @@ extends Panel
 @onready var check_box_2: CheckBox = $CheckBox2
 @onready var check_box_3: CheckBox = $CheckBox3
 const PIXIL_FRAME_0__7_ = preload("uid://bomesx0xklom0")
+@onready var timer: Timer = $Timer
+@onready var label_7: Label = $Label7
+@onready var animation_player_2: AnimationPlayer = $"../AnimationPlayer2"
 
 
 func _on_check_box_toggled(toggled_on: bool) -> void:
@@ -38,3 +41,17 @@ func _on_check_box_5_toggled(toggled_on: bool) -> void:
 		Globals.right_mouse = true
 	else:
 		Globals.right_mouse = false
+
+
+func _on_exitsettings_2_pressed() -> void:
+	Globals.deaths = 0
+	Globals.current_hour = 0
+	lab()
+
+func lab():
+	animation_player_2.stop()
+	label_7.visible = true
+	label_7.modulate.a = 1
+	timer.start()
+	await timer.timeout
+	animation_player_2.play("f")
