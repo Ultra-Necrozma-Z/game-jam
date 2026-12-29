@@ -2279,9 +2279,10 @@ libraries/ = SubResource("AnimationLibrary_twgab")
 [node name="creek_sound" type="AudioStreamPlayer2D" parent="trap_door_enemy" unique_id=414072185]
 stream = ExtResource("24_v2yb1")
 volume_db = -7.776
-max_distance = 1e+16
+max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="trap_door_enemy" unique_id=793631372]
+process_mode = 3
 stream = ExtResource("44_n8ral")
 max_distance = 9.223372e+18
 
@@ -2335,6 +2336,7 @@ stream = ExtResource("36_oaba0")
 max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="vent_munster" unique_id=1155617321]
+process_mode = 3
 stream = ExtResource("44_n8ral")
 max_distance = 9.223372e+18
 
@@ -2355,15 +2357,19 @@ one_shot = true
 libraries/ = SubResource("AnimationLibrary_2gnni")
 
 [node name="OH" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=526061814]
+process_mode = 3
 stream = ExtResource("44_n8ral")
+max_distance = 9.223372e+18
 
 [node name="moevesou" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=56751520]
 stream = ExtResource("53_3x28f")
 volume_db = 30.0
+max_distance = 9.223372e+18
 
 [node name="moevesou2" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=1587081982]
 stream = ExtResource("54_l6q63")
 volume_db = 30.0
+max_distance = 9.223372e+18
 
 [node name="cam_enemy_find" type="Node2D" parent="." unique_id=1485564684]
 script = ExtResource("16_ca42v")
@@ -2401,6 +2407,7 @@ stream = ExtResource("27_wljb1")
 max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="cam_enemy_find" unique_id=766630451]
+process_mode = 3
 stream = ExtResource("44_n8ral")
 max_distance = 9.223372e+18
 
@@ -2474,6 +2481,7 @@ stream = ExtResource("57_bk1p3")
 max_distance = 9.223372e+18
 
 [node name="OH" type="AudioStreamPlayer2D" parent="Tv_enemy" unique_id=475063376]
+process_mode = 3
 stream = ExtResource("44_n8ral")
 max_distance = 9.223372e+18
 
@@ -2499,6 +2507,7 @@ one_shot = true
 one_shot = true
 
 [node name="OH" type="AudioStreamPlayer2D" parent="curtain_caller" unique_id=1622818563]
+process_mode = 3
 stream = ExtResource("44_n8ral")
 max_distance = 10.0
 

@@ -13,7 +13,8 @@ config_version=5
 config/name="Manic animatronic panic"
 run/main_scene="uid://dg0sqt7y2mx81"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/image="uid://chva3qcsljch4"
+config/icon="uid://chva3qcsljch4"
 
 [autoload]
 

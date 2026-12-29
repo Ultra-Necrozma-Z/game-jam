@@ -53,6 +53,8 @@ func _process(_delta: float) -> void:
 			sprite_cam_2.visible = false
 			sprite_cam_3.visible = false
 			sprite_cam_4.visible = false
+			hide2seek.stop()
+			move_timer.start()
 			happy = true
 			current_cam = 0
 		if current_cam != cameras.cam_num or killed:
@@ -109,9 +111,6 @@ func find_me():
 				await girl_3.finished
 			hide2seek.start()
 			happy = false
-			await hide2seek.timeout
-			if !killed:
-				move_timer.start()
 		else:
 			move_timer.start()
 
