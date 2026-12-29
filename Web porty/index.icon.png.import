@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6y24kad2p6n5"
-path="res://.godot/imported/index.apple-touch-icon.png-27216b8a0b92ae03a2a4141f7c616473.ctex"
+uid="uid://drsyypefx33tt"
+path="res://.godot/imported/index.icon.png-df008749c6877270583f5efd1a60e0bd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NO NO THIS ISNT THE CAR HERMIT PURPLE/index.apple-touch-icon.png"
-dest_files=["res://.godot/imported/index.apple-touch-icon.png-27216b8a0b92ae03a2a4141f7c616473.ctex"]
+source_file="res://Web porty/index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-df008749c6877270583f5efd1a60e0bd.ctex"]
 
 [params]
 

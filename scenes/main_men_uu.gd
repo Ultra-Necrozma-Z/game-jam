@@ -20,7 +20,8 @@ func _ready() -> void:
 	settings.pressed.connect(showsettings)
 	if Globals.winner:
 		sprite_2d.visible = true
-		if Globals.deaths == 0:
+		if Globals.deaths == 0 and !Globals.changed or Globals.gotitonce:
+			Globals.gotitonce = true
 			sprite_2d_2.visible = true
 
 func turn_on():
@@ -51,4 +52,5 @@ func _on_exitsettings_pressed() -> void:
 
 
 func _on_exit_pressed() -> void:
-	get_tree().quit()
+	if !OS.has_feature("web"):
+		get_tree().quit()

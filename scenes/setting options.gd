@@ -4,10 +4,19 @@ extends Panel
 @onready var check_box_3: CheckBox = $CheckBox3
 const PIXIL_FRAME_0__7_ = preload("uid://bomesx0xklom0")
 @onready var timer: Timer = $Timer
-@onready var label_7: Label = $Label7
+@onready var label_7: Label = $"../Label7"
 @onready var animation_player_2: AnimationPlayer = $"../AnimationPlayer2"
+@onready var label_72: Label = $Label7
+@onready var line_edit: LineEdit = $LineEdit
 
 
+func _process(delta: float) -> void:
+	if line_edit.visible:
+		label_72.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		label_72.text = "                            Current  Hour  "
+	else:
+		label_72.text = " Current  Hour  locked"
+		label_72.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 func _on_check_box_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)

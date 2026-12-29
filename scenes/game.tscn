@@ -1551,6 +1551,7 @@ script = ExtResource("1_e1j6l")
 [node name="entiergametime" type="Timer" parent="TIME SYSTEM" unique_id=838717971]
 wait_time = 360.0
 one_shot = true
+ignore_time_scale = true
 
 [node name="labelTimeShow" type="Label" parent="TIME SYSTEM" unique_id=2094544956]
 offset_left = 503.0
@@ -1796,12 +1797,13 @@ libraries/ = SubResource("AnimationLibrary_1kice")
 
 [node name="masked" type="Sprite2D" parent="CanvasModulate/ui" unique_id=385510874]
 visible = false
-z_index = 4096
+z_index = 10
 position = Vector2(574.49994, 326)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("15_0rmfi")
 
 [node name="camera" type="Sprite2D" parent="CanvasModulate/ui" unique_id=472365692]
+visible = false
 z_index = 2
 position = Vector2(575.99994, 323.65317)
 scale = Vector2(3.6, 3.6)
@@ -2357,11 +2359,11 @@ stream = ExtResource("44_n8ral")
 
 [node name="moevesou" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=56751520]
 stream = ExtResource("53_3x28f")
-volume_db = 15.0
+volume_db = 30.0
 
 [node name="moevesou2" type="AudioStreamPlayer2D" parent="cam_enemy_move" unique_id=1587081982]
 stream = ExtResource("54_l6q63")
-volume_db = 15.0
+volume_db = 30.0
 
 [node name="cam_enemy_find" type="Node2D" parent="." unique_id=1485564684]
 script = ExtResource("16_ca42v")
@@ -2371,7 +2373,7 @@ wait_time = 4.0
 one_shot = true
 
 [node name="hide2seek" type="Timer" parent="cam_enemy_find" unique_id=1062578332]
-wait_time = 5.0
+wait_time = 4.0
 one_shot = true
 
 [node name="cd" type="Timer" parent="cam_enemy_find" unique_id=83584998]
@@ -2436,7 +2438,7 @@ frame = 2
 frame_progress = 1.0
 
 [node name="Timer" type="Timer" parent="Tv_enemy" unique_id=1832204765]
-wait_time = 7.0
+wait_time = 5.0
 one_shot = true
 
 [node name="grace" type="Timer" parent="Tv_enemy" unique_id=1479462392]

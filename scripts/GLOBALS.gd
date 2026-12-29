@@ -9,6 +9,8 @@ var current_hour:int = 0
 var parry_amount:int = 0
 var right_mouse:bool = false
 var deaths:int = 0
+var changed:bool = false
+var gotitonce:bool = false
 
 signal dookie
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6dc568cthes1"
-path="res://.godot/imported/index.png-db246da13d36b1b86de1a24a4c2223e2.ctex"
+uid="uid://dtik1csd6wq2a"
+path="res://.godot/imported/index.png-63905613f7fd7cfd8f0b105a44bdf626.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://NO NO THIS ISNT THE CAR HERMIT PURPLE/index.png"
-dest_files=["res://.godot/imported/index.png-db246da13d36b1b86de1a24a4c2223e2.ctex"]
+source_file="res://Web porty/index.png"
+dest_files=["res://.godot/imported/index.png-63905613f7fd7cfd8f0b105a44bdf626.ctex"]
 
 [params]
 

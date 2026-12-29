@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://7blg4n8xm2r6" path="res://images/main menu/im so lonely mark.png" id="1_xfm72"]
 [ext_resource type="FontFile" uid="uid://bbbaia1epv3ew" path="res://images/ARCADECLASSIC.TTF" id="3_uytuj"]
 [ext_resource type="Script" uid="uid://cb5aobqwcg5l7" path="res://scenes/setting options.gd" id="3_wxefu"]
+[ext_resource type="Script" uid="uid://btwsch1ide44d" path="res://scenes/line_edit.gd" id="5_ak3fh"]
 [ext_resource type="FontFile" uid="uid://ceuoxbnbjb8lm" path="res://images/Minecraft.ttf" id="5_f7l3v"]
 [ext_resource type="Texture2D" uid="uid://3ufe6oaf8rx4" path="res://pixil-frame-1 (1).png" id="5_wkm48"]
 [ext_resource type="AudioStream" uid="uid://ccp6sath3ch3u" path="res://sounds/pirate/yourugor-tv-static-noise-291374.mp3" id="6_u03ot"]
 [ext_resource type="AudioStream" uid="uid://urv351hity8u" path="res://Menu Theme (1).wav" id="7_f7l3v"]
+[ext_resource type="AudioStream" uid="uid://bssu8ju5vuuw6" path="res://images/cams/zenosounds-ui-error-gentle-v01-654986.mp3" id="10_vqb7x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cx8na"]
 atlas = ExtResource("1_xfm72")
@@ -125,6 +127,14 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1.004, 1.004, 1.004, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bduxc"]
+bg_color = Color(0, 0, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
 [sub_resource type="Animation" id="Animation_u03ot"]
 length = 0.001
 tracks/0/type = "value"
@@ -167,7 +177,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Panel/Label7:modulate")
+tracks/0/path = NodePath("Label7:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -183,7 +193,7 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Panel/Label7:modulate")
+tracks/0/path = NodePath("Label7:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -254,7 +264,7 @@ text = "EXIT"
 [node name="Panel" type="Panel" parent="." unique_id=2017917029]
 visible = false
 offset_left = 402.0
-offset_top = 111.0
+offset_top = 54.0
 offset_right = 744.0
 offset_bottom = 504.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_wkm48")
@@ -289,7 +299,7 @@ offset_bottom = 151.0
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
-text = "dISAble mask button"
+text = "dISAble  mask button"
 
 [node name="Label4" type="Label" parent="Panel" unique_id=935165243]
 layout_mode = 0
@@ -323,6 +333,17 @@ theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
 text = "Right click  flash"
+
+[node name="Label7" type="Label" parent="Panel" unique_id=1082454644]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 346.0
+offset_right = 293.0
+offset_bottom = 367.0
+theme_override_fonts/font = ExtResource("3_uytuj")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_wkm48")
+text = "                            Current Hour: "
 
 [node name="CheckBox" type="CheckBox" parent="Panel" unique_id=799912786]
 layout_mode = 0
@@ -381,9 +402,9 @@ text = "Reset save data"
 [node name="exitsettings" type="Button" parent="Panel" unique_id=1634907154]
 layout_mode = 0
 offset_left = 96.0
-offset_top = 350.0
+offset_top = 398.0
 offset_right = 229.76923
-offset_bottom = 381.0
+offset_bottom = 429.0
 theme_override_colors/font_pressed_color = Color(0, 0, 1, 1)
 theme_override_fonts/font = ExtResource("3_uytuj")
 theme_override_font_sizes/font_size = 16
@@ -392,18 +413,21 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_uytuj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cx8na")
 text = "EXIT"
 
-[node name="Label7" type="Label" parent="Panel" unique_id=1822327092]
+[node name="Timer" type="Timer" parent="Panel" unique_id=629175541]
+
+[node name="LineEdit" type="LineEdit" parent="Panel" unique_id=2116526770]
 visible = false
 layout_mode = 0
-offset_left = 593.0
-offset_top = -104.0
-offset_right = 901.0
-offset_bottom = -72.0
-theme_override_fonts/font = ExtResource("5_f7l3v")
-theme_override_font_sizes/font_size = 16
-text = "RESET COMPLETE!"
-
-[node name="Timer" type="Timer" parent="Panel" unique_id=629175541]
+offset_left = 206.0
+offset_top = 349.99994
+offset_right = 286.0
+offset_bottom = 390.99994
+scale = Vector2(0.3, 0.3)
+theme_override_fonts/font = ExtResource("3_uytuj")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_bduxc")
+alignment = 1
+script = ExtResource("5_ak3fh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775005916]
 visible = false
@@ -445,14 +469,27 @@ anchors_preset = -1
 anchor_top = -0.023000002
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -5.0
-offset_top = 7.904001
-offset_right = -5.0
-offset_bottom = 32.0
+offset_left = -41.0
+offset_top = 6.904001
+offset_right = 22.0
+offset_bottom = 31.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Label7" type="Label" parent="." unique_id=1822327092]
+visible = false
+offset_left = 995.0
+offset_top = 7.0
+offset_right = 1303.0
+offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("5_f7l3v")
+theme_override_font_sizes/font_size = 16
+text = "RESET COMPLETE!"
+
+[node name="error" type="AudioStreamPlayer2D" parent="." unique_id=896449812]
+stream = ExtResource("10_vqb7x")
 
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="toggled" from="Panel/CheckBox" to="Panel" method="_on_check_box_toggled"]

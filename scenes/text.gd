@@ -1,5 +1,6 @@
 extends Node
 
+@onready var masked: Sprite2D = $"../CanvasModulate/ui/masked"
 @onready var camera: Sprite2D = $"../CanvasModulate/ui/camera"
 @onready var cameras: Node = $"../cameras"
 @onready var entiergametime: Timer = $"../TIME SYSTEM/entiergametime"
@@ -61,6 +62,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("click") and text_label.visible == true:
 		next()
 	if text_label.visible == true:
+		masked.visible = false
 		skip.visible = true
 		cameras.cams = false
 		camera.visible = false

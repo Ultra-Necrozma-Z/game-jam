@@ -20,6 +20,7 @@ func _ready() -> void:
 	if Globals.current_hour == 4:
 		entiergametime.start(120)
 	if Globals.current_hour == 5:
+		Globals.parry_amount = -3
 		entiergametime.start(60)
 	if Globals.current_hour == 0:
 		entiergametime.start()
@@ -31,7 +32,6 @@ func _process(_delta: float) -> void:
 	if entiergametime.time_left <= 60:
 		ff_effect.visible = true
 		Engine.time_scale = 1.3
-		Globals.parry_amount = -3
 		Globals.current_hour = 5
 	elif entiergametime.time_left <= 120:
 		Globals.current_hour = 4

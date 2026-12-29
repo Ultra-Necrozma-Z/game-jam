@@ -90,9 +90,9 @@ func _process(_delta: float) -> void:
 			finded.disabled = true
 func find_me():
 	if killed:
-		pass
+		return
 	if Globals.is_dead:
-		pass
+		return
 	else:
 		var move_chance = randi_range(1, 3)
 		if move_chance == 1:
